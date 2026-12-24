@@ -5,6 +5,7 @@ import json
 import pathlib
 from typing import Any
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -14,7 +15,7 @@ from . import claude_reader, store
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WHO = "Demo user"  # the pilot has no sign-in. See docs/HANDOVER.md
 app = FastAPI(title="Quote Desk", docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
 @app.middleware("http")
@@ -28,6 +29,12 @@ async def guard(request: Request, call_next):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Cache-Control"] = "no-store"
     return r
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(_, e):
+    f = e.errors()[0]
+    return JSONResponse({"error": f"Check the {f['loc'][-1]}: {f['msg'].lower()}."}, 422)
 
 
 @app.exception_handler(store.Problem)
@@ -50,14 +57,31 @@ class Remove(Rev):
     shipment: int
 
 
-class Approval(Rev):
+class Timed(Rev):
+    seconds: int | None = Field(None, ge=0, le=86400)
+
+
+class Approval(Timed):
     reply: str = Field(max_length=10000)
+    checked: bool = False
+
+
+class NewEmail(BaseModel):
+    sender: str = Field(max_length=200)
+    subject: str = Field(max_length=300)
+    body: str = Field(max_length=10000)
+    received: str = Field("", max_length=10)
 
 
 @app.get("/api/emails")
 def emails():
     n = {v: len(list((ROOT / "recordings" / v).glob("*.json"))) for v in claude_reader.VERSIONS}
     return {"emails": store.list_emails(), "recordings": n, "live": claude_reader.live_mode()}
+
+
+@app.post("/api/emails")
+def new_email(b: NewEmail):
+    return store.add_email(b.sender, b.subject, b.body, b.received, WHO)
 
 
 @app.get("/api/emails/{eid}")
@@ -82,12 +106,27 @@ def remove(eid: int, b: Remove):
 
 @app.post("/api/emails/{eid}/approve")
 def approve(eid: int, b: Approval):
-    return store.approve(eid, b.revision, b.reply, WHO)
+    return store.approve(eid, b.revision, b.reply, WHO, b.checked, b.seconds)
 
 
 @app.post("/api/emails/{eid}/set-aside")
-def set_aside(eid: int, b: Rev):
-    return store.set_aside(eid, b.revision, WHO)
+def set_aside(eid: int, b: Timed):
+    return store.set_aside(eid, b.revision, WHO, b.seconds)
+
+
+@app.post("/api/emails/{eid}/reopen")
+def reopen(eid: int, b: Rev):
+    return store.reopen(eid, b.revision, WHO)
+
+
+@app.post("/api/emails/{eid}/read-again")
+def read_again(eid: int, b: Rev):
+    return store.read_again(eid, b.revision, WHO)
+
+
+@app.get("/api/usage")
+def usage():
+    return store.usage()
 
 
 @app.get("/api/outbox")
@@ -103,7 +142,11 @@ def results():
         for s in ("practice", "hidden"):
             p = ROOT / "evals" / "results" / f"{reader}_{s}.json"
             out[reader][s] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-    return {"results": out, "model": claude_reader.MODEL, "effort": claude_reader.EFFORT}
+    warn = {}
+    for s in ("practice", "hidden"):
+        p = ROOT / "evals" / "results" / f"leftovers_{s}.json"
+        warn[s] = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k != "rows"} if p.exists() else None
+    return {"results": out, "unused_warning": warn, "model": claude_reader.MODEL, "effort": claude_reader.EFFORT}
 
 
 @app.get("/")

@@ -3,7 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import re
 from .checks import assess
-from .schema import weight_kg
+from .schema import full_text, weight_kg
 
 PKG = {"pallet": "pallet", "carton": "carton", "crate": "crate", "drum": "drum", "sack": "sack",
        "container_20ft": "20ft container", "container_40ft": "40ft container"}
@@ -13,6 +13,16 @@ ASK = {"origin": "Which city should we pick up from?", "destination": "Which cit
        "ready_date": "On what date will the cargo be ready for pickup?", "mode": "Would you like sea or air freight?",
        "handling": "Does the cargo need special handling, such as fragile or refrigerated?"}
 MONEY = re.compile(r"(?:PHP|Php|php|₱|P(?=\d)|USD|US\$|\$)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:pesos?|piso|php|usd|dollars?)\b", re.I)
+
+
+# Greetings and questions from the AI are used only if they promise nothing. Otherwise the standard wording is used.
+PROMISE = re.compile(r"%|https?:|www\.|@|\b(?:free|libre|discount\w*|rebate|refund\w*|waive\w*|approved?|guarantee\w*|promis\w*|"
+                     r"confirmed|percent|price|rate|cost|fee|charge\w*|credit\w*|insur\w*|liab\w*|deliver(?:ed)? by|arrives?)\b", re.I)
+
+
+def harmless(text, email_text=""):
+    """No amounts, no promises, and no number that the customer did not write."""
+    return not amounts(text) and not PROMISE.search(text) and set(re.findall(r"\d+", text)) <= set(re.findall(r"\d+", email_text))
 
 
 def amounts(text):
@@ -60,7 +70,7 @@ def build(reading, email):
     """Return the reply text for the current state of a reading."""
     name = re.sub(r"<.*?>", "", email["from"]).strip() or "there"
     intro = (reading.get("reply_intro") or "").strip()
-    if not intro or amounts(intro) or len(intro) > 400:
+    if not intro or not harmless(intro) or len(intro) > 400:
         intro = f"Hello {name},\n\nThank you for your request."
     parts, many = [intro], len(reading["shipments"]) > 1
     for n, s in enumerate(reading["shipments"], 1):
@@ -83,7 +93,7 @@ def build(reading, email):
             wording = s.get("question_text", {})
             for k, why in a["questions"].items():
                 custom = (wording.get(k) or "").strip()
-                if custom and not amounts(custom) and len(custom) <= 200:
+                if custom and harmless(custom, full_text(email)) and len(custom) <= 200:
                     lines.append(f"- {custom}")
                 elif why == "range":
                     lines.append(f"- Is the final quantity {f['quantity']['min']} or {f['quantity']['max']}?"

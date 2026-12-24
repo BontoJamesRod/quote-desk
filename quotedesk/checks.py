@@ -35,6 +35,11 @@ def clean_fields(fields):
     return out
 
 
+def before_email(ready, email):
+    """A pickup date earlier than the email itself is a misreading or a typing slip."""
+    return bool(ready) and ready < email["received"]
+
+
 def verify(reading, email):
     """Clean values and keep only quotes that are really in the email. A value with no real quote is marked unsupported."""
     text = full_text(email)
@@ -54,6 +59,8 @@ def verify(reading, email):
             s["fields"][k] = [] if k == "handling" else None
             s["evidence"].pop(k, None)
         s["unsupported"] = [k for k in FIELDS if not is_empty(k, s["fields"][k]) and not s["evidence"].get(k)]
+        if before_email(s["fields"]["ready_date"], email) and "ready_date" not in s["unsupported"]:
+            s["unsupported"].append("ready_date")
     return r
 
 

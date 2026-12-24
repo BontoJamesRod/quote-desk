@@ -10,14 +10,16 @@ Reads a quote email, fills in the shipment details, shows the words each came fr
 1. In the project folder, run `.\.venv\Scripts\python.exe -m quotedesk.app`
 2. Open http://127.0.0.1:8321
 3. Check the highlighted words against each detail. Pink text needs your judgement.
-4. Press **E** to correct, **A** to approve, **X** to set aside.
+4. Press **E** to correct, **A** to approve, **X** to set aside. Approved by mistake? Open it and press **Undo approval**.
+5. Use **Add email** to paste a new one.
 
 ## What breaks
 
 | What you see | Why | What to do |
 |---|---|---|
 | "Read by the simple no-AI rules" | No Claude reading for this email | Check everything, above all Tagalog and multi-shipment emails |
-| "Could not be read automatically" | Claude declined, was cut off, or spending reached the limit | Fill in the details by hand |
+| "Could not be read automatically" | Claude declined, was cut off or was offline, or spending reached the limit | Press "Try reading again", or fill in the details by hand |
+| "Words in the email were not used" | The reading may have missed something | Read those words. Correct the detail, or tick the box |
 | A neat price for the wrong weight or quantity | The email was misread. The table only does the sums | Compare weight and quantity with the email every time |
 | "Amount is not from the rate table" | A price was typed into the reply | Remove it, or handle that quote outside the tool |
 | "No automatic price" | Hazardous cargo, or no rate for that route | A person prices it |
@@ -25,9 +27,10 @@ Reads a quote email, fills in the shipment details, shows the words each came fr
 
 ## Look after it
 - **Rates** are in `quotedesk/rates.py`. Change them there, update the version name, then run the tests.
-- **Corrections** are saved in `evals/candidates/`. A second person checks them each week before they join the eval set.
+- **Corrections**: each week a second person runs `python -m evals.candidates` to check and accept them.
+- **Pilot use** shows time per email and the details corrected most.
 - **Costs** are logged in `recordings/spend.jsonl`. The app stops at US$15 in total.
-- **Customer data**: in live mode, email text goes to the Claude API. The chosen model needs 30-day data retention. Agree to this before using real emails.
+- **Customer data**: pasted emails stay in `data/` and corrections in `evals/candidates/`. Git ignores both. In live mode, email text goes to the Claude API. The chosen model needs 30-day data retention. Agree to this before using real emails.
 
 ## Switch it off
 Press **Ctrl+C** in its window. To stop only the paid AI, set `QUOTEDESK_MODE` to `replay`. Go back to quoting by hand.

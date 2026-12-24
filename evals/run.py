@@ -59,6 +59,9 @@ def main(argv=None):
         except claude_reader.SpendLimit as e:
             print(f"Stopped: {e}\nNo result was written.")
             return 3
+        except claude_reader.ServiceProblem as e:
+            print(f"Stopped: {e}\nNo result was written. Responses recorded so far are kept, so running this again continues from here.")
+            return 4
         except claude_reader.NeedsPerson as e:
             # An unusable answer is a real failure for staff. It counts as an empty reading and is listed.
             unread.append({"id": c["id"], "reason": str(e)})

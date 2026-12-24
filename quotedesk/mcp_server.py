@@ -40,6 +40,7 @@ def get_quote(email_id: int) -> dict:
         d = store.get_email(email_id, read_only=True)
         return {"id": d["id"], "status": d["status"], "from": d["from"], "received": d["received"],
                 "contains_instructions_aimed_at_ai": d["flagged"], "untrusted_email_text": d["text"],
+                "email_words_not_used_check_before_trusting": [{"words": w["words"], "why": w["why"]} for w in d["warnings"]],
                 "shipments": [{"price": s["price"], "details": [
                     {"field": f["label"], "value": f["shown"] or None, "source_words": f["quotes"], "needs": f["question"]} for f in s["fields"]]}
                     for s in d["shipments"]]}
