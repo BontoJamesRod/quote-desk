@@ -36,14 +36,25 @@ The practice column is a best case, because I tuned the warning on those emails.
 seen the no-AI reader's hidden results when I wrote it, so it is a weaker test than the reading scores.
 I ran it once and changed nothing afterwards. A warning also only helps if the person really reads it.
 
+## Second round: Claude's scores changed the design
+
+Claude was then scored through Claude Code agents, on 86 emails with two prompts (172 readings). 7 readings had a mistake.
+
+| Finding | What I changed |
+|---|---|
+| The warning above is noise with Claude. It fired on 63 of 165 correct readings and 1 of 7 wrong ones. On long emails it fires on nearly everything | It no longer blocks approval of Claude's readings. The words are still shown |
+| Claude never misread a stated detail. All 7 emails had a detail filled in that the email left open | Nothing in the prompt. The mistakes left with the improved prompt are arguable, such as whether "a container" means one |
+| The first prompt read "11/12" as 12 November in two emails | Code blocks the price for any date that could mean two days. It catches both, with no false alarms in the 172 readings, but I wrote it after seeing them |
+| 99% on the first two sets could not show where Claude fails | Added 24 harder emails by separate writers. The no-AI reader fell to 19.2%. Claude still scored 99.4% and 100% |
+
 ## Still open
 
 | Problem | What it needs |
 |---|---|
-| Claude has never been scored | Paid API calls, about US$3 to US$4 by my estimate |
+| The paid API has never been called, so its cost and speed are unknown | About US$5 by my estimate |
+| Claude wrote the emails it is scored on, so the scores probably flatter it | Real customer emails with answers agreed by two staff |
 | Nobody but the author has checked the answers | A second person, ideally one who speaks Tagalog |
-| 3 of 13 misread hidden emails still get no warning. None of them were priced | Seeing how Claude does first. Tuning on hidden emails is not allowed |
+| Pasted emails are read by the no-AI rules, which are poor on real-looking emails (19.2%) | The paid API |
 | The block on promises is a word list, so a new wording could pass | A person still reads every reply |
 | No sign-in, so every action is logged as "Demo user" | The customer's own sign-in system |
-| Several shipments and Tagalog are read badly without AI | This is what Claude is meant to prove |
 | No licence file, so others may look but not reuse | The owner's choice |

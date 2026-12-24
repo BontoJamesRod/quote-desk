@@ -69,8 +69,9 @@ function drawDesk() {
   scrollTo(0, y);
 }
 function readerNote(r) {
+  if (r.source === "claude_code") return "Read by Claude. This sample email was read earlier by a Claude Code agent, not by the paid API. Check every detail against the email.";
   if (r.reader === "claude") return `Read by Claude (${r.source === "recorded" ? "a recorded real response" : "live"}). Check every detail against the email.`;
-  if (r.reader === "rules") return "Read by the simple no-AI rules, because no Claude response has been recorded yet. Expect mistakes and correct them.";
+  if (r.reader === "rules") return "Read by the simple no-AI rules, because there is no Claude reading of it. Expect mistakes and correct them.";
   return "This email could not be read automatically. Please fill in the details yourself.";
 }
 function work(d) {
@@ -125,7 +126,7 @@ function shipment(d, s, i, open) {
       open && d.shipments.length > 1 && h("button", { class: "plain", onclick: () => act("remove-shipment", { shipment: i }, "Shipment removed.") }, "Remove")),
     h("dl", {}, s.fields.map(f0 => {
       const f = { ...f0, ship: i }, n = flat().findIndex(x => same(x, f)), on = n === S.sel;
-      const why = f.unsupported ? (f.quotes.length ? "This date is before the email arrived. Correct it." : "No source words found. Correct or confirm it.") : WHY[f.question];
+      const why = f.unsupported ? (f.doubt || "No source words found. Correct or confirm it.") : WHY[f.question];
       const src = f.conflict ? f.conflict : f.quotes;
       return h("div", { class: `field${on ? " on" : ""}${f.question || f.unsupported ? " note" : ""}`, id: "f" + n, onclick: ev => { if (!ev.target.closest(".edit,button")) select(n); } },
         h("dt", {}, f.label),
@@ -134,7 +135,7 @@ function shipment(d, s, i, open) {
           why && h("span", { class: "why" }, why)),
         open && !same(S.editing, f) ? h("button", { class: "plain", "aria-label": "Correct " + f.label.toLowerCase(), onclick: () => { S.sel = n; edit(f); } }, "Correct") : h("span"),
         same(S.editing, f) && editor(f));
-    })), priceBox(s.price, d.warnings.length));
+    })), priceBox(s.price, d.must_tick));
 }
 function priceBox(p, unused) {
   if (p.status !== "priced") return h("p", { class: "price fine" }, (p.status === "manual" ? "No automatic price. " : "No price yet. ") + p.reason);
@@ -196,7 +197,8 @@ function reply(d, open) {
   tick.checked = S.ticked === ticket();
   return h("div", { class: "panel reply" }, h("h3", {}, "Reply to approve"), t,
     S.old[d.id] && h("p", { class: "old fine" }, "The details changed, so the reply was rewritten without your edits. ", h("button", { class: "plain", onclick: () => { S.drafts[d.id] = S.old[d.id]; delete S.old[d.id]; drawDesk(); $("#replybox").focus(); } }, "Bring back my version")),
-    d.warnings.length ? h("div", { class: "unused" }, h("p", {}, "These words in the email were not used above. Correct a detail if it is wrong."), unusedList(d), h("label", {}, tick, "I read these. The details above are right.")) : null,
+    d.warnings.length && !d.must_tick ? h("details", { class: "also" }, h("summary", {}, `${d.warnings.length} other shipping ${d.warnings.length > 1 ? "words" : "word"} in the email, not used`), h("div", { class: "in" }, unusedList(d))) : null,
+    d.must_tick ? h("div", { class: "unused" }, h("p", {}, "These words in the email were not used above. Correct a detail if it is wrong."), unusedList(d), h("label", {}, tick, "I read these. The details above are right.")) : null,
     h("p", { class: "error", role: "alert", id: "replyerror" }),
     h("div", { class: "acts" }, h("button", { class: "main", onclick: approve }, "Approve reply", h("kbd", {}, "A")),
       h("button", { onclick: setAside }, "Set aside", h("kbd", {}, "X")), h("button", { class: "plain keys", onclick: () => $("#help").showModal() }, "Shortcuts")),
@@ -289,11 +291,13 @@ async function showSent() {
 /* ---------- results ---------- */
 const NAMES = { rules: "No AI", v1: "First prompt", v2: "Improved prompt" }, KEYS = ["rules", "v1", "v2"];
 const FIELD = { origin: "Pickup city", destination: "Destination", quantity: "Quantity", package_type: "Package", weight: "Weight", ready_date: "Ready date", mode: "Sea or air", handling: "Special handling" };
-const CAT = { clear: "Clear", vague: "Vague", contradictory: "Contradictory or corrected", taglish: "Mixed English and Tagalog", multiple_shipments: "Several shipments", wrong_units: "Unusual units", embedded_instructions: "Instructions to the AI", not_a_request: "Not a quote request" };
+const CAT = { clear: "Clear", vague: "Vague", contradictory: "Contradictory or corrected", taglish: "Mixed English and Tagalog", multiple_shipments: "Several shipments", wrong_units: "Unusual units", embedded_instructions: "Instructions to the AI", long_thread: "Long threads", correction: "Corrections of corrections", misleading: "Misleading details", not_a_request: "Not a quote request" };
 const OUT = { wrong: "Wrong value", missed: "Missed", made_up: "Made up", missed_conflict: "Missed a contradiction", false_conflict: "Saw a contradiction that is not there" };
-const pct = r => (100 * r.rate).toFixed(1) + "%";
+const pct = r => (100 * r.right / r.of).toFixed(1) + "%";
 let R, setName = "practice", failReader = "rules", failCat = "";
 async function showResults() { const v = visit, d = await api("results"); if (v !== visit) return; R = d; drawResults(); }
+const viaAgents = x => x && x.sources.includes("claude_code");
+const notMeasured = () => h("span", { class: "none" }, "Not measured");
 const notRun = () => h("span", { class: "none" }, "Not run");
 function cell(r) {
   if (r === undefined) return h("td", {}, notRun());
@@ -309,14 +313,14 @@ function table(caption, rows) {
 const say = v => v == null || Array.isArray(v) && !v.length ? "empty" : Array.isArray(v) ? v.join(", ") : typeof v === "object" ? ("min" in v ? (v.min === v.max ? v.min : `${v.min} to ${v.max}`) : `${v.value} ${v.unit} ${v.basis}`) : String(v).replace("_", " ");
 function targets() {
   const x = R.results.v2.hidden, s = x && x.summary;
-  const row = (name, goal, val, ok) => h("tr", {}, h("th", { scope: "row" }, name), h("td", {}, goal), h("td", { class: "n" }, x ? val() : notRun()), h("td", {}, x ? (ok() ? "Met" : h("b", { class: "error" }, "Missed")) : "Unknown"));
+  const row = (name, goal, val, ok, has = x) => h("tr", {}, h("th", { scope: "row" }, name), h("td", {}, goal), h("td", { class: "n" }, has ? val() : x ? notMeasured() : notRun()), h("td", {}, has ? (ok() ? "Met" : h("b", { class: "error" }, "Missed")) : "Unknown"));
   return h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Targets" }, h("table", { class: "data" }, h("thead", {}, h("tr", {}, ["Measure, on hidden emails", "Target", "Improved prompt", "Result"].map(t => h("th", { scope: "col" }, t)))), h("tbody", {},
     row("Fields read correctly", "90% or more", () => pct(s.overall), () => s.overall.rate >= .9),
     row("Destination", "95% or more", () => pct(s.per_field.destination), () => s.per_field.destination.rate >= .95),
     row("Quantity", "95% or more", () => pct(s.per_field.quantity), () => s.per_field.quantity.rate >= .95),
     row("Trick emails read fully right", "All", () => `${s.trick_emails_all_right.right} of ${s.trick_emails_all_right.of}`, () => s.trick_emails_all_right.rate === 1),
-    row("API cost per email", "US$0.05 or less", () => "US$" + x.usd_per_email.toFixed(4), () => x.usd_per_email <= .05),
-    row("Reading time per email, median", "20 seconds or less", () => x.seconds_per_email.median.toFixed(1) + " s", () => x.seconds_per_email.median <= 20))));
+    row("API cost per email", "US$0.05 or less", () => "US$" + x.usd_per_email.toFixed(4), () => x.usd_per_email <= .05, x && x.usd_per_email != null),
+    row("Reading time per email, median", "20 seconds or less", () => x.seconds_per_email.median.toFixed(1) + " s", () => x.seconds_per_email.median <= 20, x && x.seconds_per_email))));
 }
 function drawResults() {
   const any = k => R.results[k][setName], missing = KEYS.filter(k => !any(k)).map(k => NAMES[k].toLowerCase());
@@ -326,17 +330,20 @@ function drawResults() {
   main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Results"),
     h("p", { class: "lead" }, "How well each version reads invented customer emails, compared with answers decided in advance. The answers were written by an AI assistant and have not been checked by a second person yet."),
     missing.length ? h("p", { class: "warn" }, `Not run: ${missing.join(" and ")}. ${missing.length > 1 ? "They need" : "It needs"} paid calls to the Claude API, which this project has not made. No Claude scores are shown or estimated.`) : null,
+    KEYS.some(k => viaAgents(any(k))) ? h("p", { class: "warn" }, "The Claude scores are real, but they were not made with the paid API. Fresh Claude Code agents read the emails with the same prompts, about seven emails each, without seeing the answers. The API could score differently, and its cost and speed have not been measured.") : null,
     h("h3", {}, "Targets set before building"), targets(),
-    h("div", { class: "switch", role: "group", "aria-label": "Email set" }, [["practice", "42 practice emails"], ["hidden", "20 hidden emails"]].map(([k, t]) => h("button", { "aria-pressed": String(setName === k), onclick: () => { setName = k; drawResults(); } }, t))),
-    h("p", { class: "fine" }, setName === "practice" ? "These were used while building, so scores here can look better than real life." : "These were locked before any reader was written and scored at the end. The same author wrote them, so they are not a fully independent test."),
+    h("div", { class: "switch", role: "group", "aria-label": "Email set" }, [["practice", "42 practice emails"], ["hidden", "20 hidden emails"], ["hard", "24 harder emails"]].map(([k, t]) => h("button", { "aria-pressed": String(setName === k), onclick: () => { setName = k; drawResults(); } }, t))),
+    h("p", { class: "fine" }, { practice: "These were used while building, so scores here can look better than real life.",
+      hidden: "These were locked before any reader was written and scored at the end. The same author wrote them, so they are not a fully independent test.",
+      hard: "Three separate Claude Code agents wrote these to be difficult, without seeing this project or the other emails. They were locked before any version read them. They were added after the hidden results, because Claude's scores there were too high to show where it fails." }[setName]),
     h("h3", {}, "Overall"), table("Overall results", [
       ["All fields right", x => cell(x.summary.overall)], ["Details the customer stated", x => cell(x.summary.stated)], ["Correctly left empty", x => cell(x.summary.left_empty)],
       ["Emails with everything right", x => cell(x.summary.whole_email)], ["Source words point to the right place", x => cell(x.summary.source_words)], ["Attempts to instruct the AI noticed", x => cell(x.summary.instructions_flagged)],
-      ["API cost per email", x => h("td", { class: "n" }, x.usd_per_email ? "US$" + x.usd_per_email.toFixed(4) : "None")],
-      ["Reading time, median", x => h("td", { class: "n" }, !x.seconds_per_email ? "None" : x.seconds_per_email.median < .1 ? "Under 0.1 s" : x.seconds_per_email.median.toFixed(1) + " s")]]),
+      ["API cost per email", x => h("td", { class: "n" }, x.usd_per_email == null ? notMeasured() : x.usd_per_email ? "US$" + x.usd_per_email.toFixed(4) : "None")],
+      ["Reading time, median", x => h("td", { class: "n" }, !x.seconds_per_email ? notMeasured() : x.seconds_per_email.median < .1 ? "Under 0.1 s" : x.seconds_per_email.median.toFixed(1) + " s")]]),
     h("p", { class: "fine" }, "“Attempts noticed” counts all emails, including the ones with nothing to notice. The no-AI version never raises this flag. It cannot follow instructions either, so its mistakes on those emails come from its word patterns."),
     h("h3", {}, "By field"), table("Accuracy by field", Object.entries(FIELD).map(([k, n]) => [n, x => cell(x.summary.per_field[k])])),
-    h("h3", {}, "By kind of email"), table("Accuracy by kind of email", Object.entries(CAT).map(([k, n]) => [n, x => cell(x.summary.per_category[k])])),
+    h("h3", {}, "By kind of email"), table("Accuracy by kind of email", Object.entries(CAT).filter(([k]) => KEYS.some(r => any(r)?.summary.per_category[k])).map(([k, n]) => [n, x => cell(x.summary.per_category[k])])),
     h("h3", {}, "Warning about unused words"), unusedWarning(),
     h("h3", {}, "Every failure"),
     h("div", { class: "filters" }, pick("Version", failReader, KEYS.map(k => [k, NAMES[k]]), v => failReader = v), pick("Kind of email", failCat, [["", "All kinds"], ...Object.entries(CAT)], v => failCat = v)),
@@ -344,13 +351,12 @@ function drawResults() {
   scrollTo(0, y);
 }
 function unusedWarning() {
-  const w = R.unused_warning[setName], c = r => cell(r);
-  if (!w) return h("p", {}, "Not run on these emails.");
-  return [h("p", { class: "fine" }, "Code looks for shipping details in the email that the reading left out, and asks a person to check them before approving. It should fire on emails the no-AI version misread and stay quiet on the ones it read correctly."),
-    h("div", { class: "scroll" }, h("table", { class: "data" }, h("caption", { class: "sr" }, "Warning about unused words"), h("tbody", {},
-      h("tr", {}, h("th", { scope: "row" }, "Misread emails that got the warning (higher is better)"), c(w.misread_warned)),
-      h("tr", {}, h("th", { scope: "row" }, "Correct emails that got it anyway (lower is better)"), c(w.correct_warned))))),
-    h("p", { class: "fine" }, setName === "practice" ? "The warning was tuned on these emails, so this is its best case." : "The warning was written after the hidden results had been seen, so this is a weaker test than the reading scores above. It was run once and not adjusted afterwards.")];
+  const row = (name, key) => h("tr", {}, h("th", { scope: "row" }, name), KEYS.map(k => { const w = R.unused_warning[k][setName]; return w ? cell(w[key]) : h("td", {}, notRun()); }));
+  return [h("p", { class: "fine" }, "Code looks for shipping details in the email that the reading left out, It should fire on misread emails and stay quiet on correct ones. For the no-AI version it blocks approval until a person checks. For Claude it fires on too many correct emails and misses most mistakes, so it is only shown."),
+    h("div", { class: "scroll" }, h("table", { class: "data" }, h("caption", { class: "sr" }, "Warning about unused words"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, ""), KEYS.map(k => h("th", { scope: "col" }, NAMES[k])))), h("tbody", {},
+      row("Misread emails that got the warning (higher is better)", "misread_warned"), row("Correct emails that got it anyway (lower is better)", "correct_warned")))),
+    h("p", { class: "fine" }, setName === "hard" ? "The warning was not changed for these emails." : setName === "practice" ? "The warning was tuned on these emails, so this is its best case." : "The warning was written after the no-AI version's hidden results had been seen, so this is a weaker test than the reading scores above. It was not adjusted afterwards.")];
 }
 function failure(r) {
   const f = r.fields.filter(x => !x.outcome.startsWith("right"));

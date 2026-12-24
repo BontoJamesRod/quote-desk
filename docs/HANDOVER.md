@@ -17,8 +17,9 @@ Reads a quote email, fills in the shipment details, shows the words each came fr
 
 | What you see | Why | What to do |
 |---|---|---|
-| "Read by the simple no-AI rules" | No Claude reading for this email | Check everything, above all Tagalog and multi-shipment emails |
+| "Read by the simple no-AI rules" | No Claude reading for this email. Pasted emails need the paid API | Check everything, above all Tagalog and multi-shipment emails |
 | "Could not be read automatically" | Claude declined, was cut off or was offline, or spending reached the limit | Press "Try reading again", or fill in the details by hand |
+| "Could mean two different days" | A date like 11/12 | Ask the customer, or save the date again if you are sure |
 | "Words in the email were not used" | The reading may have missed something | Read those words. Correct the detail, or tick the box |
 | A neat price for the wrong weight or quantity | The email was misread. The table only does the sums | Compare weight and quantity with the email every time |
 | "Amount is not from the rate table" | A price was typed into the reply | Remove it, or handle that quote outside the tool |

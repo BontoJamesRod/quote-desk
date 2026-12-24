@@ -13,9 +13,9 @@ def free_port():
         return s.getsockname()[1]
 
 
-def check(name, width, height):
+def check(name, width, height, reader="rules"):
     done, tmp, port = [], tempfile.mkdtemp(), free_port()
-    env = {**os.environ, "QUOTEDESK_DB": f"{tmp}/t.db", "QUOTEDESK_CANDIDATES": f"{tmp}/c.jsonl", "QUOTEDESK_MODE": "replay", "PYTHONUTF8": "1"}
+    env = {**os.environ, "QUOTEDESK_DB": f"{tmp}/t.db", "QUOTEDESK_CANDIDATES": f"{tmp}/c.jsonl", "QUOTEDESK_MODE": "replay", "QUOTEDESK_READER": reader, "PYTHONUTF8": "1"}
     srv = subprocess.Popen([sys.executable, "-m", "quotedesk.app", "--port", str(port)], cwd=ROOT, env=env, stdout=subprocess.DEVNULL)
     url = f"http://127.0.0.1:{port}/"
     try:
@@ -53,6 +53,22 @@ def check(name, width, height):
 
             pg.goto(url)
             pg.wait_for_selector(".list li")
+            if reader != "rules":  # the inbox as a visitor first sees it, with Claude's saved readings
+                pg.wait_for_selector("#replybox")
+                ok("says how Claude read it", "Claude Code agent, not by the paid API" in pg.locator(".reader").inner_text())
+                ok("Claude's range is in the reply", "3 or 4" in pg.locator("#replybox").input_value()); shot("1_inbox")
+                pg.goto(url + "#desk/5"); until("document.querySelectorAll('.ship').length === 3")
+                ok("three shipments, each priced", pg.locator(".price tfoot").count() == 3); shot("2_three")
+                pg.goto(url + "#desk/3"); until("document.querySelector('.top h2')?.textContent.includes('Rate request')")
+                ok("trick email flagged", "instructions to the AI" in pg.locator(".warn").first.inner_text()); shot("3_trick")
+                pg.goto(url + "#results"); pg.wait_for_selector(".page details")
+                ok("results say it was not the API", "not made with the paid API" in pg.locator(".warn").first.inner_text())
+                ok("cost and speed not claimed", pg.get_by_text("Not measured").count() >= 4); shot("4_results")
+                for b_name in ("20 hidden emails", "24 harder emails"):
+                    pg.get_by_role("button", name=b_name).click(); fits(b_name); shot("5_" + b_name[:2])
+                ok("no browser errors", errors == [])
+                b.close()
+                return f"{name}: {len(done)} checks passed"
             ok("12 emails listed", pg.locator(".list li").count() == 12)
             fits("list"); shot("1_list")
             if phone:
@@ -151,7 +167,7 @@ def check(name, width, height):
             ok("pasted email shown as plain text", "<img src=x" in pg.locator("#mailtext").inner_text() and pg.locator("#mailtext img").count() == 0)
             ok("unused words marked in the right place", "maybe 5" in pg.locator("#mailtext mark.loose").all_inner_texts())
             pg.goto(url + "#results"); pg.wait_for_selector(".page details")
-            ok("Claude versions marked not run", "Not run" in pg.locator(".warn").inner_text())
+            ok("results say it was not the API", "not made with the paid API" in pg.locator(".warn").first.inner_text())
             fits("results"); shot("6_results")
             pg.get_by_role("button", name="20 hidden emails").click(); fits("hidden results")
             pg.get_by_role("button", name="42 practice emails").click()
@@ -166,6 +182,7 @@ def check(name, width, height):
 if __name__ == "__main__":
     SHOTS.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor() as ex:
-        for f in [ex.submit(check, "desktop", 1366, 850), ex.submit(check, "phone", 390, 844)]:
+        for f in [ex.submit(check, "desktop", 1366, 850), ex.submit(check, "phone", 390, 844),
+                  ex.submit(check, "claude", 1366, 850, "claude")]:
             print(f.result())
     print("Screenshots:", SHOTS)

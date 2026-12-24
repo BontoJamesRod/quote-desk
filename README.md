@@ -6,8 +6,8 @@ Code sets the price. A person approves every reply.
 
 > **Everything here is invented**: the company (Balintang Freight), customers, emails, rates and baseline.
 >
-> **Claude has not been scored yet.** That needs paid API calls, and none have been made. The two
-> Claude versions are built and marked "Not run". The app currently uses the no-AI reader.
+> **How Claude was scored:** by fresh Claude Code agents using this project's prompts, not through the paid API.
+> The scores are real, but API cost and speed have not been measured.
 
 ![Review screen](docs/images/review-desktop.png)
 
@@ -23,20 +23,26 @@ python -m venv .venv
 
 Open http://127.0.0.1:8321 and use **Add email** to paste your own. Add `--reset` to the last command to start the demo inbox again.
 
-## Results so far
+## Results
 
-Run on 25 December 2026. Real runs, invented emails.
+Run on 25 December 2026. Real runs, invented emails. Share of fields right:
 
-| | No AI | First prompt | Improved prompt |
+| | No AI | Claude, first prompt | Claude, improved prompt |
 |---|---|---|---|
-| Fields right, 42 practice emails | 71.3% (251 of 352) | Not run | Not run |
-| Fields right, 20 hidden emails | **65.0%** (104 of 160) | Not run | Not run |
-| Emails fully right, hidden | 7 of 20 | Not run | Not run |
-| API cost per email | None | Not run | Not run |
+| 42 practice emails | 71.3% (251 of 352) | 99.1% (349 of 352) | 99.4% (350 of 352) |
+| 20 hidden emails | **65.0%** (104 of 160) | **99.4%** (159 of 160) | **100%** (160 of 160) |
+| 24 harder emails | **19.2%** (69 of 360) | **99.4%** (358 of 360) | **100%** (360 of 360) |
+| API cost and speed | None | Not measured | Not measured |
 
-On the hidden emails, the no-AI version got 23 of 24 fields right in clear emails, but 5 of 24 in mixed
-English and Tagalog and 12 of 32 when one email held several shipments. That gap is the case for trying Claude.
-It is not evidence that Claude closes it. Every failure is listed on the Results page.
+**What I take from this**
+
+- Claude earns its place. Fixed rules cope with tidy emails and collapse on long threads, tables and Tagalog.
+- **The improved prompt is not proven better.** It won by one or two fields per set, which could be luck.
+- Claude's mistakes were all one kind: filling in something the email left open. The first prompt read "11/12" as 12 November
+  in two different emails. Code now stops any date that could mean two days until a person confirms it.
+- **Do not read 100% as "never wrong".** Claude also wrote the emails and answers, so real customer emails will be harder.
+
+Every failure is listed on the Results page.
 
 ## How it works
 
@@ -47,22 +53,34 @@ email -> reader (Claude or rules) -> checks in code -> price from rate table -> 
 | Rule | How it is enforced |
 |---|---|
 | Source words are real | Code drops any quote that is not in the email. A value left without one blocks approval |
-| Left-out details are noticed | Code marks cities, amounts and dates the reading did not use. Approval waits until a person confirms they read them |
+| Left-out details are noticed | Code marks cities, amounts and dates the reading did not use. For the no-AI reader, approval waits until a person has checked them |
+| Unclear dates are not guessed | A date like 11/12, or one before the email arrived, blocks the price until a person confirms it |
 | Prices come only from the table | `quotedesk/rates.py` is the only place a price is made. Replies with any other amount are refused |
 | A person approves | Only the approve action writes to the outbox, and it refuses if the email changed since it was opened |
 | Emails cannot give orders | Claude gets the email as data and has no tools. Whatever it returns is checked in code |
 | Corrections improve the evals | Each corrected, approved email is saved for a second person, who accepts it with `python -m evals.candidates`. Then it can be scored |
 
-The rate table stops invented prices. It does not stop a right price for a **wrong reading**: in the solar panel
-sample, the no-AI reader takes 520 kg per pallet as the total and prices it neatly. That is why the source words sit beside each field, and why
-the app warns about words it did not use. Every misread email that got a price also got this warning: 9 of 9 practice, 5 of 5 hidden.
-It misses some misread emails without a price. See [docs/ISSUES.md](docs/ISSUES.md) for the numbers and their limits.
+The rate table stops invented prices. It does not stop a right price for a **wrong reading**, which is why the source words sit beside each field.
 
-## Scoring the Claude versions
+I first made the unused-words warning block every approval. Then I measured it: with the no-AI reader it caught all 18 misread emails that
+got a price, but with Claude it fired on 63 of 165 correct readings and only 1 of 7 wrong ones. A box people tick every time is a box
+nobody reads, so for Claude it is now shown without blocking. [docs/ISSUES.md](docs/ISSUES.md) has the numbers.
 
-Uses `claude-opus-5-6` at medium effort for both prompts, so the comparison shows the prompt and not the model.
-Prices and API details were checked against the Claude docs on 25 December 2026. Set `ANTHROPIC_API_KEY` as an
-environment variable. Never put it in a file here.
+## Scoring Claude yourself
+
+**Without an API key**, inside Claude Code: `evals/agent_reads.py` writes task files holding the prompt and about seven emails each, with no
+answers. A new agent answers each file, then the script saves the readings in `recordings/claude_code/`.
+
+```powershell
+python -m evals.run v2 --agents
+python -m evals.run v2 --agents --hard
+```
+
+This differs from the real app in four ways: several emails share one agent, the agent has its own system prompt, the output format is
+requested but not enforced, and effort is not controlled. Each agent used exactly two tools: read its task, write its answers.
+
+**With the paid API**, at `claude-opus-5-6` and medium effort. Prices and API details were checked against the Claude docs on 25 December 2026.
+Set `ANTHROPIC_API_KEY` as an environment variable. Never put it in a file here.
 
 ```powershell
 $env:QUOTEDESK_MODE = "live"
@@ -70,12 +88,14 @@ python -m evals.run v1
 python -m evals.run v2
 python -m evals.run v1 --final
 python -m evals.run v2 --final
+python -m evals.run v1 --hard
+python -m evals.run v2 --hard
 ```
 
-- My estimate is about US$3 to US$4 for all 124 calls, at roughly 3 cents each. This is not a measurement.
+- My estimate is about US$5 for all 172 calls, at roughly 3 cents each. This is not a measurement.
+- API scores replace the Claude Code ones on the Results page. The two are never mixed.
 - The code stops before a call that could take total spending past US$15.
 - Each response is saved in `recordings/`. After that, replay works without a key and costs nothing.
-- Run `python -m quotedesk.app --reset` afterwards to load the recorded readings into the demo inbox.
 
 ## Ask Claude about open quotes
 
@@ -99,18 +119,18 @@ python -m pytest
 python tests/browser_check.py
 ```
 
-54 tests, plus 68 checks in real Microsoft Edge at 1366 and 390 pixels wide. GitHub Actions is set up to run them on each change to `main`. Claude's code path is tested with
-a stand-in, so those tests show the plumbing works, not that Claude reads well. The MCP server was tested with
+69 tests, plus 77 checks in real Microsoft Edge at 1366 and 390 pixels wide. GitHub Actions runs them on each change to `main`. The paid API path
+is tested with a stand-in, so those tests show the plumbing works, not that the API was called. The MCP server was tested with
 a real MCP client, but not inside Claude Desktop.
 
 ## Known limits
 
-- One AI assistant wrote the emails, answers, rules and prompts. **No second person has checked the answers.** The hidden set
-  was locked by fingerprint before any reader existed, but it is not an independent test.
-- The improved prompt was written from the answer rules, not from the first prompt's failures, because the first prompt has not run.
-- The hidden emails have now been used once, for the no-AI version. If anyone tunes a prompt after reading those failures,
-  a new hidden set is needed. Each use is logged in `evals/hidden_runs.jsonl`.
-- With 20 hidden emails, the likely range around 65.0% is about 57% to 72%, and somewhat wider in truth because fields in one email are related.
+- Claude wrote the emails, answers, rules and prompts, and then read the emails. **No person has checked the answers.** The scores probably flatter Claude.
+- The hidden set was locked before any reader existed. The harder set was written by three agents that had not seen this project, and locked
+  before any version read it. I reviewed those answers first and changed none. Neither set is fully independent.
+- The improved prompt was written from the answer rules, before the first prompt was scored. It was not changed after any result.
+- Each prompt has now read every set once. Anyone who tunes a prompt from here needs new hidden emails. Runs are logged in `evals/*_runs.jsonl`.
+- An email you paste yourself is read by the no-AI rules unless you turn on the paid API.
 - If Claude declines an email, it goes to a person. I left out automatic fallback to another model, so one score always means one model.
 - The unused-words warning was written after the hidden results were seen, so its hidden score is a weaker test.
 - There is no sign-in, real email, volume pricing or attachment support.

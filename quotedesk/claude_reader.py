@@ -16,6 +16,7 @@ MAX_TOKENS = 8000
 PRICE = {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00}
 SPEND_LIMIT_USD = 15.00
 VERSIONS = ("v1", "v2")
+AGENT_READS = ROOT / "recordings" / "claude_code"  # see evals/agent_reads.py
 
 
 class NotRecorded(Exception):
@@ -135,9 +136,33 @@ def parse(raw):
         raise NeedsPerson(f"Claude stopped early ({raw['stop_reason']}).")
     text = next((b["text"] for b in raw["content"] if b["type"] == "text"), None)
     try:
-        return convert(json.loads(text))
-    except (TypeError, ValueError, KeyError) as e:
+        data = json.loads(text)
+    except (TypeError, ValueError) as e:
         raise NeedsPerson("Claude's answer did not have the expected shape.") from e
+    return _checked(data)
+
+
+def _checked(data):
+    try:
+        return convert(data)
+    except (TypeError, ValueError, KeyError, AttributeError) as e:
+        raise NeedsPerson("Claude's answer did not have the expected shape.") from e
+
+
+def email_key(email):
+    return hashlib.sha256(json.dumps(email, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+def read_agent(email, version="v2", folder=None):
+    """A reading made earlier by Claude Code agents, not the API. Made for the sample emails only. See evals/agent_reads.py.
+
+    Readings made with an older wording of the prompt are not used."""
+    prompt = hashlib.sha256((ROOT / "quotedesk" / "prompts" / f"{version}.txt").read_bytes()).hexdigest()
+    for p in sorted(pathlib.Path(folder or AGENT_READS).glob(f"{version}_*.json")):
+        saved = json.loads(p.read_text(encoding="utf-8"))
+        if saved["prompt_sha256"] == prompt and email_key(email) in saved["answers"]:
+            return _checked(saved["answers"][email_key(email)]), {"source": "claude_code", "seconds": None, "usd": None, "model": saved["model"]}
+    raise NotRecorded(f"No Claude Code reading with the current {version} prompt for this email.")
 
 
 def live_mode():
