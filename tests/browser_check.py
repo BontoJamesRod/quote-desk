@@ -51,7 +51,7 @@ def check(name, width, height, reader="rules"):
             def shot(n):
                 pg.screenshot(path=str(SHOTS / f"{name}_{n}.png"), full_page=phone)
 
-            pg.goto(url)
+            pg.goto(url, timeout=30000)  # the first load can be slow on a busy computer
             pg.wait_for_selector(".list li")
             if reader != "rules":  # the inbox as a visitor first sees it, with Claude's saved readings
                 pg.wait_for_selector("#replybox")
