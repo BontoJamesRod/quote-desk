@@ -1,0 +1,6 @@
+{
+  "file": "cases_hidden.jsonl",
+  "sha256": "b303dfb981fc5b0aea6eca84b0ae9ff1a6800974c0d68dfabd9dfef01be3ed9a",
+  "locked_at": "2026-12-25T01:27:36+08:00",
+  "note": "Locked before any prompt or rule reader was written. The runner refuses to score a changed file."
+}

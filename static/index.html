@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Desk</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Quote Desk</h1>
+  <nav aria-label="Main">
+    <a href="#desk">Desk</a><a href="#sent">Approved</a><a href="#results">Results</a>
+  </nav>
+  <p class="invented">Balintang Freight is invented. So is all data here.</p>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Keyboard shortcuts</h2>
+  <dl>
+    <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous detail</dd></div>
+    <div><dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next or previous email</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>Correct the selected detail</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>Edit the reply</dd></div>
+    <div><dt><kbd>A</kbd></dt><dd>Approve the reply</dd></div>
+    <div><dt><kbd>X</kbd></dt><dd>Set aside, not a quote request</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Leave a text box or cancel</dd></div>
+  </dl>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
