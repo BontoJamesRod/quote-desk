@@ -17,7 +17,7 @@ Reads a quote email, fills in the shipment details, shows the words each came fr
 
 | What you see | Why | What to do |
 |---|---|---|
-| "Read by the simple no-AI rules" | No Claude reading for this email. Pasted emails need the paid API | Check everything, above all Tagalog and multi-shipment emails |
+| "Read by the simple no-AI rules" | No Claude reading for this email. For pasted emails, ask your connected Claude app to read them | Check everything, above all Tagalog and multi-shipment emails |
 | "Could not be read automatically" | Claude declined, was cut off or was offline, or spending reached the limit | Press "Try reading again", or fill in the details by hand |
 | "Could mean two different days" | A date like 11/12 | Ask the customer, or save the date again if you are sure |
 | "Words in the email were not used" | The reading may have missed something | Read those words. Correct the detail, or tick the box |
@@ -31,7 +31,7 @@ Reads a quote email, fills in the shipment details, shows the words each came fr
 - **Corrections**: each week a second person runs `python -m evals.candidates` to check and accept them.
 - **Pilot use** shows time per email and the details corrected most.
 - **Costs** are logged in `recordings/spend.jsonl`. The app stops at US$15 in total.
-- **Customer data**: pasted emails stay in `data/` and corrections in `evals/candidates/`. Git ignores both. In live mode, email text goes to the Claude API. The chosen model needs 30-day data retention. Agree to this before using real emails.
+- **Customer data**: pasted emails stay in `data/` and corrections in `evals/candidates/`. Git ignores both. In live mode, or when your Claude app reads an email, its text goes to Claude. The chosen model needs 30-day data retention. Agree to this before using real emails.
 
 ## Switch it off
 Press **Ctrl+C** in its window. To stop only the paid AI, set `QUOTEDESK_MODE` to `replay`. Go back to quoting by hand.

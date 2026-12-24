@@ -38,6 +38,7 @@ header :focus-visible{outline-color:var(--sand)}
 .list .closed b{font-weight:400;color:var(--soft)}
 .work{padding:20px 24px 96px;min-width:0}
 .back{display:none}
+.again{margin:-10px 0 0 -8px}
 .top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
 .top h2{font-size:24px}
 .top p{color:var(--soft);font-size:15px}
