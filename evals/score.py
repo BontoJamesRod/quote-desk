@@ -55,7 +55,7 @@ def judge_field(k, pred, gold, text):
         else:
             same = True if k == "weight" else a == b
         out["outcome"] = "right" if same else "wrong"
-    if out["outcome"] == "right" and not gc:
+    if out["outcome"] == "right" and not gc and gold["evidence"].get(k):  # staff may enter a detail without source words
         out["source_ok"] = any(_overlaps(text, q, g) for q in pred["evidence"].get(k, []) for g in gold["evidence"][k])
     return out
 

@@ -1,1 +1,2 @@
 {"reader": "rules", "run_at": "2026-12-25T01:38:11+08:00", "reader_sha256": "e30edf543875094bd37ab9bac6a2c8df611413eb8ffc0072c82e06c6cdb5980b", "overall": 0.65}
+{"reader": "leftover_check", "run_at": "2026-12-25T02:02:32+08:00", "misread_warned": 0.7692}

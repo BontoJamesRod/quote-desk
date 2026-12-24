@@ -10,7 +10,7 @@ Someone has to work out what that means, what is missing, and what it costs."
 "Every detail shows the exact words it came from. If the words don't support it, staff correct it. Missing details are in pink, and the reply already asks for them."
 
 **0:40 A correction.** *On Quantity, press E. Enter 3 and 4, select "maybe 4" in the email, then save.*
-"The reader took 3 and missed 'maybe 4'. I fix it and link the words. The reply changes at once, and after approval this becomes a candidate test case."
+"The reader took 3. The app noticed it never used 'maybe 4', and it won't let me approve until I deal with that. I fix it and link the words. The reply changes at once, and after approval this becomes a candidate test case."
 
 **1:05 Price.** *Open "Quote request Manila to Cebu".*
 "The AI never sets a price. Code works it out from a rate table. If I type my own price into the reply, it refuses." *Type "PHP 1" and approve. Show the error, remove the text, and press Esc, then A.*

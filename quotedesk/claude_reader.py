@@ -26,6 +26,10 @@ class SpendLimit(Exception):
     """The next call could take spending past the limit."""
 
 
+class ServiceProblem(Exception):
+    """The API could not be reached, refused the call, or a different model answered. This says nothing about the reader."""
+
+
 class NeedsPerson(Exception):
     """Claude gave no usable reading. The email goes to a person, never to a guess."""
 
@@ -84,12 +88,16 @@ def spent(folder=None):
 
 
 def _call(request, client, folder):
+    import anthropic
     # Worst case: every input character is a token and the reply uses the full allowance.
     worst = (len(json.dumps(request)) * PRICE["input"] + MAX_TOKENS * PRICE["output"]) / 1e6
     if spent(folder) + worst > SPEND_LIMIT_USD:
         raise SpendLimit(f"US${spent(folder):.2f} spent. The next call could pass the US${SPEND_LIMIT_USD:.2f} limit.")
     start = time.perf_counter()
-    raw = client.messages.create(**request).to_dict()
+    try:
+        raw = client.messages.create(**request).to_dict()
+    except anthropic.AnthropicError as e:
+        raise ServiceProblem(f"The Claude API call failed ({type(e).__name__}).") from e
     seconds = round(time.perf_counter() - start, 2)
     folder = pathlib.Path(folder or ROOT / "recordings")
     folder.mkdir(parents=True, exist_ok=True)
@@ -136,10 +144,14 @@ def live_mode():
     return os.environ.get("QUOTEDESK_MODE", "replay").lower() == "live"
 
 
-def read(email, version="v2", *, client=None, folder=None):
-    """Return (reading, meta). Order: recording first, then the API if live mode is on."""
+def read(email, version="v2", *, client=None, folder=None, private=False):
+    """Return (reading, meta). Order: recording first, then the API if live mode is on.
+
+    private is for emails typed in by staff. Their recordings stay in data/, which git ignores. Spending is still counted in one place."""
     request = build_request(email, version)
     path = recording_path(request, version, folder)
+    if private and not path.exists():
+        path = recording_path(request, version, pathlib.Path(folder or ROOT / "data") / "private_recordings")
     if path.exists():
         rec, source = json.loads(path.read_text(encoding="utf-8")), "recorded"
     elif client is None and not live_mode():
@@ -152,7 +164,7 @@ def read(email, version="v2", *, client=None, folder=None):
             client = anthropic.Anthropic(timeout=120.0)
         raw, seconds = _call(request, client, folder)
         if raw["model"] != MODEL:
-            raise NeedsPerson(f"Answered by {raw['model']}, not {MODEL}.")
+            raise ServiceProblem(f"Answered by {raw['model']}, not {MODEL}.")
         rec = {"recorded_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "prompt_version": version,
                "model": raw["model"], "effort": EFFORT, "seconds": seconds, "response": raw}
         path.parent.mkdir(parents=True, exist_ok=True)

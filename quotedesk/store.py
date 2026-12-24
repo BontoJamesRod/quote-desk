@@ -1,12 +1,15 @@
 """SQLite storage. Every change is written to an audit log. Nothing here sends real email."""
 from __future__ import annotations
 import datetime as dt
+import hashlib
 import json
 import os
 import pathlib
 import sqlite3
+import statistics
 from . import claude_reader, rules
-from .checks import assess, clean_fields, empty_shipment, verify
+from .checks import assess, before_email, clean_fields, empty_shipment, verify
+from .leftovers import find
 from .reply import build, price_problem, show
 from .schema import FIELDS, LABELS, full_text, is_empty
 
@@ -46,14 +49,14 @@ def connect(read_only=False):
     return con
 
 
-def read_email(email):
+def read_email(email, private=False):
     """Claude's reading if there is one, otherwise the no-AI rules. The reader is always named on screen."""
     try:
-        reading, meta = claude_reader.read(email, "v2")
+        reading, meta = claude_reader.read(email, "v2", private=private)
         return verify(reading, email), {"reader": "claude", **meta}
     except claude_reader.NotRecorded as e:
         return verify(rules.read(email), email), {"reader": "rules", "note": str(e)}
-    except (claude_reader.NeedsPerson, claude_reader.SpendLimit) as e:
+    except (claude_reader.NeedsPerson, claude_reader.SpendLimit, claude_reader.ServiceProblem) as e:
         blank = {"is_quote_request": True, "has_embedded_instructions": False, "reply_intro": "", "shipments": [empty_shipment()]}
         return verify(blank, email), {"reader": "none", "note": str(e)}
 
@@ -99,7 +102,8 @@ def summary(row):
     n = len(cur["shipments"])
     route = f"{first['origin'] or '?'} to {first['destination'] or '?'}" if first else "Not a quote request"
     return {"id": row["id"], "from": email["from"], "subject": email["subject"], "received": email["received"], "status": row["status"],
-            "route": route + (f" and {n - 1} more" if n > 1 else ""), "attention": attention(cur), "flagged": cur["has_embedded_instructions"]}
+            "route": route + (f" and {n - 1} more" if n > 1 else ""), "attention": attention(cur), "flagged": cur["has_embedded_instructions"],
+            "unused": len(find(cur, email)) if row["status"] == "open" else 0}
 
 
 def detail(row, con=None):
@@ -111,7 +115,10 @@ def detail(row, con=None):
             {"key": k, "label": LABELS[k], "value": s["fields"][k], "shown": show(k, s["fields"]), "quotes": s["evidence"].get(k, []),
              "conflict": s["conflicts"].get(k), "question": a["questions"].get(k), "unsupported": k in s.get("unsupported", []),
              "corrected": k in s.get("corrected", [])} for k in FIELDS]})
-    out = {**summary(row), "text": full_text(email), "subject_length": len(email["subject"]), "revision": row["revision"],
+    text = full_text(email)
+    # Browsers count some characters, such as emoji, as two. Positions are sent the way browsers count.
+    unused = [{**w, "at": len(text[:w["at"]].encode("utf-16-le")) // 2} for w in find(cur, email)] if row["status"] == "open" else []
+    out = {**summary(row), "text": text, "warnings": unused, "revision": row["revision"],
            "reader": json.loads(row["reader"]), "is_quote_request": cur["is_quote_request"], "shipments": ships,
            "reply": build(cur, email) if ships else ""}
     if con is not None and row["status"] == "approved":
@@ -119,18 +126,18 @@ def detail(row, con=None):
     return out
 
 
-def _change(eid, revision, who, action, info, fn):
+def _change(eid, revision, who, action, info, fn, closed=False):
     """Run one change in a transaction. A stale revision is refused, so nobody approves a reply they have not seen."""
     con = connect()
     try:
         con.execute("BEGIN IMMEDIATE")
         row = _row(con, eid)
-        if row["status"] != "open":
-            raise Problem("This email is already closed.", 409)
+        if (row["status"] != "open") != closed:
+            raise Problem("This email is still open." if closed else "This email is already closed.", 409)
         if row["revision"] != revision:
             raise Problem("This email changed since you opened it. Reload it and check again.", 409)
         cur = json.loads(row["current"])
-        status = fn(con, row, cur) or "open"
+        status = fn(con, row, cur) or "open"  # fn may add to info, so the audit log holds what was decided
         con.execute("UPDATE emails SET current=?, status=?, revision=revision+1 WHERE id=?", (json.dumps(cur, ensure_ascii=False), status, eid))
         con.execute("INSERT INTO audit(at,who,email_id,action,detail) VALUES(?,?,?,?,?)", (now(), who, eid, action, json.dumps(info, ensure_ascii=False)))
         con.execute("COMMIT")
@@ -154,10 +161,13 @@ def correct(eid, revision, shipment, field, value, quote, who):
         raise Problem("Unknown field.")
 
     def fn(con, row, cur):
-        s, text = _shipment(cur, shipment), full_text(json.loads(row["email"]))
+        email = json.loads(row["email"])
+        s, text = _shipment(cur, shipment), full_text(email)
         new = clean_fields({**s["fields"], field: value})[field]
         if not is_empty(field, value) and is_empty(field, new):
             raise Problem(f"That is not a valid value for {LABELS[field].lower()}.")
+        if field == "ready_date" and before_email(new, email):
+            raise Problem(f"That date is before the email arrived ({email['received']}).")
         if quote and quote not in text:
             raise Problem("Those source words are not in the email. Copy them exactly, or leave the box empty.")
         s["fields"][field] = new
@@ -189,11 +199,24 @@ def remove_shipment(eid, revision, shipment, who):
     return _change(eid, revision, who, "remove_shipment", {"shipment": shipment}, fn)
 
 
+def candidate_id(email_json):
+    return "C-" + hashlib.sha256(email_json.encode()).hexdigest()[:8]
+
+
+def _drop_candidate(row):
+    """One email gives at most one candidate, the latest decision."""
+    p = candidates_path()
+    if p.exists():
+        lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
+        p.write_text("".join(x for x in lines if json.loads(x)["id"] != candidate_id(row["email"])), encoding="utf-8")
+
+
 def _save_candidate(row, cur, who):
-    """A corrected email becomes a candidate eval case. It joins the scored set only after a second person checks it."""
+    """A corrected email becomes a candidate eval case. It is scored only after a second person accepts it (evals/candidates.py)."""
     p = candidates_path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    case = {"id": f"C-{row['case_id']}-{dt.datetime.now():%Y%m%d%H%M%S}", "category": "staff_correction", "email": json.loads(row["email"]),
+    _drop_candidate(row)
+    case = {"id": candidate_id(row["email"]), "category": "staff_correction", "email": json.loads(row["email"]),
             "expected": {"is_quote_request": cur["is_quote_request"], "has_embedded_instructions": cur["has_embedded_instructions"],
                          "shipments": [{k: s[k] for k in ("fields", "evidence", "conflicts")} for s in cur["shipments"]]},
             "corrected_by": who, "corrected_fields": [s.get("corrected", []) for s in cur["shipments"]], "checked_by_second_person": False}
@@ -201,36 +224,130 @@ def _save_candidate(row, cur, who):
         fh.write(json.dumps(case, ensure_ascii=False) + "\n")
 
 
-def approve(eid, revision, reply_text, who):
-    text = reply_text.strip()
+def approve(eid, revision, reply_text, who, checked=False, seconds=None):
+    text, info = reply_text.strip(), {"seconds": seconds}
 
     def fn(con, row, cur):
         if not cur["shipments"]:
             raise Problem("There is no shipment to reply about. Set this email aside instead.")
         loose = [LABELS[k].lower() for s in cur["shipments"] for k in s.get("unsupported", [])]
         if loose:
-            raise Problem(f"Check these first, they have no source words: {', '.join(loose)}.")
+            raise Problem(f"Check these first, their source words are missing or do not fit: {', '.join(loose)}.")
         if not text:
             raise Problem("The reply is empty.")
         bad = price_problem(text, cur)
         if bad:
             raise Problem(bad)
         email = json.loads(row["email"])
+        unused = find(cur, email)
+        if unused and not checked:
+            raise Problem("Some words in the email were not used. Read them, then tick the box to say the details are right.")
+        info.update(reader=json.loads(row["reader"])["reader"], warnings_checked=[w["words"] for w in unused],
+                    reply_edited=text != build(cur, email).strip(),
+                    corrected=sorted({k for s in cur["shipments"] for k in s.get("corrected", [])} | ({"removed"} if cur.get("removed_shipment") else set())))
         con.execute("INSERT INTO outbox(email_id,recipient,subject,body,approved_by,approved_at) VALUES(?,?,?,?,?,?)",
                     (eid, email["from"], "Re: " + email["subject"], text, who, now()))
         if cur.get("removed_shipment") or any(s.get("corrected") for s in cur["shipments"]):
             _save_candidate(row, cur, who)
         return "approved"
-    return _change(eid, revision, who, "approve", {}, fn)
+    return _change(eid, revision, who, "approve", info, fn)
 
 
-def set_aside(eid, revision, who):
+def set_aside(eid, revision, who, seconds=None):
     def fn(con, row, cur):
         if cur["is_quote_request"]:  # the reader called it a request and a person disagreed
+            cur["before_set_aside"] = cur["shipments"]
             cur["is_quote_request"], cur["shipments"] = False, []
             _save_candidate(row, cur, who)
         return "set_aside"
-    return _change(eid, revision, who, "set_aside", {}, fn)
+    return _change(eid, revision, who, "set_aside", {"seconds": seconds}, fn)
+
+
+def reopen(eid, revision, who):
+    """Undo an approval or a set-aside. The withdrawn reply stays in the audit log."""
+    info = {}
+
+    def fn(con, row, cur):
+        info["was"] = row["status"]
+        if row["status"] == "approved":
+            info["withdrawn_reply"] = con.execute("SELECT body FROM outbox WHERE email_id=?", (eid,)).fetchone()["body"]
+            con.execute("DELETE FROM outbox WHERE email_id=?", (eid,))
+        if "before_set_aside" in cur:
+            cur["is_quote_request"], cur["shipments"] = True, cur.pop("before_set_aside")
+        _drop_candidate(row)
+    return _change(eid, revision, who, "reopen", info, fn, closed=True)
+
+
+def add_email(sender, subject, body, received, who):
+    """Put a pasted email on the desk and read it the same way as the sample ones."""
+    email = {"from": sender.strip(), "subject": " ".join(subject.split()), "body": body.replace("\r\n", "\n").strip(), "received": received or dt.date.today().isoformat()}
+    if not (email["from"] and email["subject"] and email["body"]):
+        raise Problem("Fill in the sender, the subject and the email text.")
+    try:
+        email["received"] = dt.date.fromisoformat(email["received"]).isoformat()
+    except ValueError:
+        raise Problem("That is not a valid received date.") from None
+    if email["received"] > dt.date.today().isoformat():
+        raise Problem("The received date is in the future.")
+    raw = json.dumps(email, ensure_ascii=False)
+    con = connect()
+    try:
+        if con.execute("SELECT 1 FROM emails WHERE email=?", (raw,)).fetchone():
+            raise Problem("This email is already on the desk.", 409)
+        reading, meta = read_email(email, private=True)
+        r = json.dumps(reading, ensure_ascii=False)
+        eid = con.execute("INSERT INTO emails(email,original,current,reader) VALUES(?,?,?,?)", (raw, r, r, json.dumps(meta))).lastrowid
+        con.execute("INSERT INTO audit(at,who,email_id,action,detail) VALUES(?,?,?,?,?)", (now(), who, eid, "add_email", "{}"))
+        return detail(_row(con, eid), con)
+    finally:
+        con.close()
+
+
+def read_again(eid, revision, who):
+    """For emails that could not be read, for example because the API was down."""
+    con = connect()
+    try:
+        row = _row(con, eid)
+    finally:
+        con.close()
+    if json.loads(row["reader"])["reader"] != "none":
+        raise Problem("This email has already been read.", 409)
+    reading, meta = read_email(json.loads(row["email"]), private=not row["case_id"])
+    if meta["reader"] == "none":
+        raise Problem(f"Still not readable. {meta['note']}", 503)
+
+    def fn(con, row, cur):
+        cur.clear()
+        cur.update(reading)
+        con.execute("UPDATE emails SET original=?, reader=? WHERE id=?", (json.dumps(reading, ensure_ascii=False), json.dumps(meta), eid))
+    return _change(eid, revision, who, "read_again", {}, fn)
+
+
+def usage():
+    """How the desk is being used, from the audit log. Counts the latest decision on each email."""
+    con = connect()
+    try:
+        log = [{**dict(r), "detail": json.loads(r["detail"])} for r in con.execute("SELECT * FROM audit ORDER BY id")]
+        waiting = con.execute("SELECT COUNT(*) n FROM emails WHERE status='open'").fetchone()["n"]
+    finally:
+        con.close()
+    last = {}
+    for a in log:
+        if a["action"] in ("approve", "set_aside"):
+            last[a["email_id"]] = a
+        elif a["action"] == "reopen":
+            last.pop(a["email_id"], None)
+    done = [a["detail"] for a in last.values() if a["action"] == "approve"]
+    secs = [d["seconds"] for d in done if d.get("seconds")]
+    fields = {}
+    for d in done:
+        for k in d.get("corrected", []):
+            fields[k] = fields.get(k, 0) + 1
+    return {"waiting": waiting, "approved": len(done), "set_aside": len(last) - len(done), "reopened": sum(a["action"] == "reopen" for a in log),
+            "added": sum(a["action"] == "add_email" for a in log), "approved_unchanged": sum(not d.get("corrected") for d in done),
+            "replies_edited": sum(bool(d.get("reply_edited")) for d in done), "warnings_checked": sum(bool(d.get("warnings_checked")) for d in done),
+            "timed": len(secs), "median_seconds": statistics.median(secs) if secs else None, "corrected": fields,
+            "since": log[0]["at"] if log else None}
 
 
 def list_emails(read_only=False):

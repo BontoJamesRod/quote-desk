@@ -33,7 +33,7 @@ week 0 replaces them: two staff time 50 emails with a stopwatch before anyone se
 | Emails whose hidden instructions changed a field | 0 | Results page |
 | API cost per email | US$0.05 or less | Results page |
 | Reading time per email | 20 seconds or less | Results page |
-| Staff time per email | 3 minutes or less | Pilot weeks 1 to 4, needs real users |
+| Staff time per email | 3 minutes or less | Pilot use page, weeks 1 to 4, needs real users |
 
 If a target is missed, the results page says so. Targets do not move after results are in.
 

@@ -28,7 +28,13 @@ const money = n => Number(n).toLocaleString("en-PH", { minimumFractionDigits: 2,
 const day = iso => new Date(iso + "T00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 
 /* ---------- desk ---------- */
-const S = { list: [], cur: null, sel: 0, editing: null, draft: null, busy: false };
+const S = { list: [], cur: null, sel: 0, editing: null, busy: false, live: false,
+  drafts: {}, old: {}, seconds: {}, ticked: null }; // drafts, old and seconds are kept per email
+// Time spent on an email: seconds it is on screen, not counting pauses of more than a minute.
+let lastTouch = Date.now();
+for (const t of ["keydown", "pointerdown", "pointermove", "scroll"]) addEventListener(t, () => lastTouch = Date.now(), { passive: true, capture: true });
+setInterval(() => { if (lastPage === "desk" && S.cur?.status === "open" && !document.hidden && Date.now() - lastTouch < 60000) S.seconds[S.cur.id] = (S.seconds[S.cur.id] || 0) + 1; }, 1000);
+const ticket = () => S.cur.id + ":" + S.cur.revision;
 const flat = () => S.cur ? S.cur.shipments.flatMap((s, i) => s.fields.map(f => ({ ...f, ship: i }))) : [];
 const same = (a, b) => a && b && a.ship === b.ship && a.key === b.key;
 const noted = f => !!(f.question && f.question !== "missing") || f.conflict || f.unsupported;
@@ -38,9 +44,9 @@ let visit = 0;
 async function showDesk(id) {
   const v = visit, d = await api("emails");
   if (v !== visit) return;
-  S.list = d.emails;
+  S.list = d.emails; S.live = d.live;
   if (!id && innerWidth > 760) id = (S.list.find(e => e.status === "open") || S.list[0]).id;
-  if (id) { const e = await api("emails/" + id); if (v !== visit) return; S.cur = e; S.sel = 0; S.editing = null; S.draft = null; } else S.cur = null;
+  if (id) { const e = await api("emails/" + id); if (v !== visit) return; S.cur = e; S.sel = 0; S.editing = null; } else S.cur = null;
   drawDesk();
 }
 const go = id => { location.hash = id ? "desk/" + id : "desk"; };
@@ -49,6 +55,7 @@ function statusLine(e) {
   if (e.status === "approved") return h("span", {}, "Approved");
   if (e.status === "set_aside") return h("span", {}, "Set aside");
   if (e.attention) return h("span", { class: "due" }, `${e.attention} to settle`);
+  if (e.unused && e.route !== "Not a quote request") return h("span", { class: "due" }, "Unused words to check");
   return h("span", {}, e.route === "Not a quote request" ? "Check and set aside" : "Ready to check");
 }
 function drawDesk() {
@@ -72,15 +79,18 @@ function work(d) {
     h("button", { class: "plain back", onclick: () => go() }, "Back to all emails"),
     h("div", { class: "top" }, h("h2", {}, d.subject), h("p", {}, d.route === "Not a quote request" ? "Not read as a quote request" : d.route)),
     h("p", { class: "reader" }, readerNote(d.reader)),
+    d.reader.reader === "none" && open && h("p", { class: "warn" }, d.reader.note + " ", h("button", { onclick: () => act("read-again", {}, "Read again.") }, "Try reading again")),
     d.flagged && h("p", { class: "warn" }, "This email contains text that tries to give instructions to the AI. It was ignored. Check the details with extra care."),
     h("div", { class: "pair" }, mail(d), h("div", {},
       d.shipments.length ? h("div", { class: "panel" }, d.shipments.map((s, i) => shipment(d, s, i, open)),
         open && h("p", {}, h("button", { class: "plain", onclick: () => act("add-shipment", {}, "Shipment added.") }, "Add another shipment")))
         : h("div", { class: "panel" }, h("h3", {}, d.status === "set_aside" ? "Set aside" : "No shipment found"),
           h("p", {}, d.status === "set_aside" ? "A person marked this as not a quote request." : "This looks like something other than a quote request. Read it, then set it aside or add a shipment."),
+          d.warnings.length ? h("div", { class: "unused" }, h("p", {}, "It does mention shipping details, so read it before setting it aside:"), unusedList(d)) : null,
           open && h("div", { class: "acts" }, h("button", { class: "main", onclick: setAside }, "Set aside", h("kbd", {}, "X")),
             h("button", { onclick: () => act("add-shipment", {}, "Shipment added.") }, "Add a shipment"))),
-      d.shipments.length ? reply(d, open) : null))];
+      d.shipments.length ? reply(d, open) : null,
+      !open && h("p", { class: "acts" }, h("button", { onclick: () => act("reopen", {}, "Open again. Nothing had been sent.") }, d.status === "approved" ? "Undo approval" : "Put back on the desk"))))];
 }
 function mail(d) {
   const marks = [];
@@ -88,30 +98,34 @@ function mail(d) {
     const i = d.text.indexOf(q);
     if (i >= 0) marks.push({ a: i, b: i + q.length, f });
   }
+  for (const w of d.warnings) marks.push({ a: w.at, b: w.at + w.words.length, w });
   const paint = (from, to) => {
     const cuts = [...new Set([from, to, ...marks.flatMap(m => [m.a, m.b]).filter(x => x > from && x < to)])].sort((x, y) => x - y);
     const now = flat()[S.sel];
     return cuts.slice(0, -1).map((a, i) => {
       const t = d.text.slice(a, cuts[i + 1]), hit = marks.filter(m => m.a <= a && m.b >= cuts[i + 1]);
       if (!hit.length) return t;
-      return h("mark", { class: (hit.some(m => noted(m.f)) ? "note " : "") + (hit.some(m => same(m.f, now)) ? "on" : ""),
-        title: [...new Set(hit.map(m => m.f.label))].join(", "),
-        onclick: () => { if (getSelection().isCollapsed) select(flat().findIndex(f => same(f, hit[0].f)), true); } }, t);
+      if (hit.every(m => m.w)) return h("mark", { class: "loose", title: "Not used: " + hit[0].w.why }, t);
+      const used = hit.filter(m => m.f);
+      return h("mark", { class: (used.some(m => noted(m.f)) ? "note " : "") + (used.some(m => same(m.f, now)) ? "on" : ""),
+        title: [...new Set(used.map(m => m.f.label))].join(", "),
+        onclick: () => { if (getSelection().isCollapsed) select(flat().findIndex(f => same(f, used[0].f)), true); } }, t);
     });
   };
   return h("div", { class: "panel mail", tabindex: "0", role: "region", "aria-label": "Customer email" },
     h("p", { class: "meta" }, d.from, h("br"), "Received " + day(d.received)),
-    h("div", { class: "text", id: "mailtext" }, h("span", { class: "subject" }, paint(0, d.subject_length)), "\n", paint(d.subject_length + 1, d.text.length)),
-    h("p", { class: "key" }, h("span", {}, h("mark", {}, "source words")), h("span", {}, h("mark", { class: "note" }, "needs a person"))));
+    h("div", { class: "text", id: "mailtext" }, h("span", { class: "subject" }, paint(0, d.subject.length)), "\n", paint(d.subject.length + 1, d.text.length)),
+    h("p", { class: "key" }, h("span", {}, h("mark", {}, "source words")), h("span", {}, h("mark", { class: "note" }, "needs a person")), d.warnings.length ? h("span", {}, h("mark", { class: "loose" }, "not used")) : null));
 }
+const unusedList = d => h("ul", {}, d.warnings.map(w => h("li", {}, `“${w.words}”, ${w.why}`)));
 const WHY = { missing: "Not in the email. The reply asks for it.", range: "Not final. The reply asks for it.", conflict: "The email contradicts itself. The reply asks." };
 function shipment(d, s, i, open) {
   return h("div", { class: "ship" },
-    h("header", {}, h("h3", {}, d.shipments.length > 1 ? `Shipment ${i + 1}` : "Shipment"),
+    h("div", { class: "shiphead" }, h("h3", {}, d.shipments.length > 1 ? `Shipment ${i + 1}` : "Shipment"),
       open && d.shipments.length > 1 && h("button", { class: "plain", onclick: () => act("remove-shipment", { shipment: i }, "Shipment removed.") }, "Remove")),
     h("dl", {}, s.fields.map(f0 => {
       const f = { ...f0, ship: i }, n = flat().findIndex(x => same(x, f)), on = n === S.sel;
-      const why = f.unsupported ? "No source words found. Correct or confirm it." : WHY[f.question];
+      const why = f.unsupported ? (f.quotes.length ? "This date is before the email arrived. Correct it." : "No source words found. Correct or confirm it.") : WHY[f.question];
       const src = f.conflict ? f.conflict : f.quotes;
       return h("div", { class: `field${on ? " on" : ""}${f.question || f.unsupported ? " note" : ""}`, id: "f" + n, onclick: ev => { if (!ev.target.closest(".edit,button")) select(n); } },
         h("dt", {}, f.label),
@@ -120,13 +134,14 @@ function shipment(d, s, i, open) {
           why && h("span", { class: "why" }, why)),
         open && !same(S.editing, f) ? h("button", { class: "plain", "aria-label": "Correct " + f.label.toLowerCase(), onclick: () => { S.sel = n; edit(f); } }, "Correct") : h("span"),
         same(S.editing, f) && editor(f));
-    })), priceBox(s.price));
+    })), priceBox(s.price, d.warnings.length));
 }
-function priceBox(p) {
+function priceBox(p, unused) {
   if (p.status !== "priced") return h("p", { class: "price fine" }, (p.status === "manual" ? "No automatic price. " : "No price yet. ") + p.reason);
   return h("div", { class: "price" }, h("table", {}, h("tbody", {}, p.lines.map(l => h("tr", {}, h("td", {}, l[0]), h("td", {}, money(l[1]))))),
     h("tfoot", {}, h("tr", {}, h("td", {}, "Total, PHP"), h("td", {}, money(p.total))))),
-    h("p", { class: "fine" }, `From rate table ${p.table}.` + (p.mode_assumed ? " Priced by sea because no mode was given." : "")));
+    h("p", { class: "fine" }, `From rate table ${p.table}.` + (p.mode_assumed ? " Priced by sea because no mode was given." : "")),
+    unused ? h("p", { class: "due" }, "This price may be wrong. Some words in the email were not used.") : "");
 }
 const CITIES = ["Manila", "Cebu", "Davao", "Cagayan de Oro", "Iloilo", "Bacolod", "General Santos", "Zamboanga", "Singapore", "Hong Kong"];
 const PKGS = [["", "Not stated"], ["pallet", "Pallet"], ["carton", "Carton"], ["crate", "Crate"], ["drum", "Drum"], ["sack", "Sack"], ["container_20ft", "20ft container"], ["container_40ft", "40ft container"]];
@@ -153,7 +168,7 @@ function editor(f) {
   S.quoteBox = q;
   return h("form", { class: "edit", id: "editor", onsubmit: async ev => {
     ev.preventDefault(); err.textContent = "";
-    try { if (!await change("correct", { shipment: f.ship, field: f.key, value: get(), quote: q.value.trim() })) return; S.editing = null; drawDesk(); focusField(); toast("Corrected. The reply was rewritten."); }
+    try { if (!await change("correct", { shipment: f.ship, field: f.key, value: get(), quote: q.value.trim() })) return; keepDraft(); S.editing = null; drawDesk(); focusField(); toast("Corrected. The reply was rewritten."); }
     catch (e) { err.textContent = e.message; }
   }, oninput: () => { err.textContent = ""; } }, h("div", { class: "row" }, input), lab("Source words from the email", q), err,
     h("div", { class: "row" }, h("button", { class: "main" }, "Save correction"), h("button", { type: "button", onclick: cancelEdit }, "Cancel")));
@@ -163,30 +178,39 @@ document.addEventListener("selectionchange", () => {
   if (S.editing && box && !s.isCollapsed && box.contains(s.anchorNode) && box.contains(s.focusNode)) { const t = s.toString().trim(); if (S.cur.text.includes(t)) { S.quoteBox.value = t; $("#editor .error").textContent = ""; } }
 });
 function edit(f) { keepDraft(); S.editing = f; drawDesk(); const e = $("#editor input, #editor select"); if (e) { e.focus(); $("#editor").scrollIntoView({ block: "nearest" }); } }
-function cancelEdit() { S.editing = null; drawDesk(); focusField(); }
+function cancelEdit() { keepDraft(); S.editing = null; drawDesk(); focusField(); }
 function focusField() { const b = $(`#f${S.sel} button`); if (b) b.focus({ preventScroll: true }); }
 function select(n, scroll = false) {
   const len = flat().length; if (!len || S.editing) return;
   keepDraft(); S.sel = Math.max(0, Math.min(len - 1, n)); drawDesk();
   if (scroll) $("#f" + S.sel).scrollIntoView({ block: "nearest" });
 }
-function keepDraft() { const t = $("#replybox"); if (t && t.value !== S.cur.reply) S.draft = t.value; }
+function keepDraft() {
+  const t = $("#replybox"); if (!t || !S.cur || t.dataset.for !== ticket()) return;
+  if (t.value === S.cur.reply) delete S.drafts[S.cur.id]; else S.drafts[S.cur.id] = t.value;
+}
 function reply(d, open) {
   if (!open) return h("div", { class: "panel reply" }, h("h3", {}, "Approved reply"), h("p", { class: "sentbody" }, d.sent.body), h("p", { class: "fine" }, `Approved by ${d.sent.approved_by}. Kept in this app only, no email was sent.`));
-  const t = h("textarea", { id: "replybox", "aria-label": "Reply to the customer", spellcheck: "true", value: S.draft ?? d.reply });
-  return h("div", { class: "panel reply" }, h("h3", {}, "Reply to approve"), t, h("p", { class: "error", role: "alert", id: "replyerror" }),
+  const t = h("textarea", { id: "replybox", "aria-label": "Reply to the customer", spellcheck: "true", value: S.drafts[d.id] ?? d.reply, "data-for": ticket() });
+  const tick = h("input", { type: "checkbox", id: "checked", onchange: e => { S.ticked = e.target.checked ? ticket() : null; $("#replyerror").textContent = ""; } });
+  tick.checked = S.ticked === ticket();
+  return h("div", { class: "panel reply" }, h("h3", {}, "Reply to approve"), t,
+    S.old[d.id] && h("p", { class: "old fine" }, "The details changed, so the reply was rewritten without your edits. ", h("button", { class: "plain", onclick: () => { S.drafts[d.id] = S.old[d.id]; delete S.old[d.id]; drawDesk(); $("#replybox").focus(); } }, "Bring back my version")),
+    d.warnings.length ? h("div", { class: "unused" }, h("p", {}, "These words in the email were not used above. Correct a detail if it is wrong."), unusedList(d), h("label", {}, tick, "I read these. The details above are right.")) : null,
+    h("p", { class: "error", role: "alert", id: "replyerror" }),
     h("div", { class: "acts" }, h("button", { class: "main", onclick: approve }, "Approve reply", h("kbd", {}, "A")),
       h("button", { onclick: setAside }, "Set aside", h("kbd", {}, "X")), h("button", { class: "plain keys", onclick: () => $("#help").showModal() }, "Shortcuts")),
     h("p", { class: "fine" }, "This demo keeps approved replies in the app. No email is sent."));
 }
 async function change(path, body) {
   if (S.busy) throw new Error("Still saving the last change.");
-  S.busy = true;
+  keepDraft(); S.busy = true;
   const v = visit;
   try {
     const e = await api(`emails/${S.cur.id}/${path}`, { revision: S.cur.revision, ...body }), list = (await api("emails")).emails;
     if (v !== visit) return false; // saved, but the user has moved on
-    S.cur = e; S.list = list; S.draft = null; S.sel = Math.min(S.sel, Math.max(0, flat().length - 1));
+    if (S.drafts[e.id] && e.status === "open") S.old[e.id] = S.drafts[e.id];
+    delete S.drafts[e.id]; S.cur = e; S.list = list; S.sel = Math.min(S.sel, Math.max(0, flat().length - 1));
     return true;
   } finally { S.busy = false; }
 }
@@ -198,16 +222,18 @@ function nextOpen() {
 }
 async function approve() {
   if (S.editing) return toast("Save or cancel your correction first.");
-  try { if (!await change("approve", { reply: $("#replybox").value })) return toast("Approved."); toast(nextOpen() ? "Approved. Showing the next email." : "Approved. That was the last open email."); scrollTo(0, 0); }
+  const tick = $("#checked");
+  if (tick && !tick.checked) { $("#replyerror").textContent = "Read the unused words, then tick the box."; tick.focus(); return tick.scrollIntoView({ block: "center" }); }
+  try { if (!await change("approve", { reply: $("#replybox").value, checked: !!tick, seconds: S.seconds[S.cur.id] || null })) return toast("Approved."); toast(nextOpen() ? "Approved. Showing the next email." : "Approved. That was the last open email."); scrollTo(0, 0); }
   catch (e) { const p = $("#replyerror"); if (!p) return toast(e.message); p.textContent = e.message; p.scrollIntoView({ block: "nearest" }); }
 }
 async function setAside() {
   if (S.editing) return toast("Save or cancel your correction first.");
-  try { if (!await change("set-aside", {})) return toast("Set aside."); toast(nextOpen() ? "Set aside. Showing the next email." : "Set aside. That was the last open email."); scrollTo(0, 0); } catch (e) { toast(e.message); }
+  try { if (!await change("set-aside", { seconds: S.seconds[S.cur.id] || null })) return toast("Set aside."); toast(nextOpen() ? "Set aside. Showing the next email." : "Set aside. That was the last open email."); scrollTo(0, 0); } catch (e) { toast(e.message); }
 }
 addEventListener("keydown", e => {
   if (!location.hash.match(/^#?(desk.*)?$/) || !S.cur || $("#help").open) return;
-  const typing = e.target.closest("input,textarea,select");
+  const typing = e.target.closest("input:not(#checked),textarea,select");
   if (e.key === "Escape") { if (S.editing) cancelEdit(); else if (typing) typing.blur(); return; }
   if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat && !"jk".includes(e.key)) return;
   const i = S.list.findIndex(x => x.id === S.cur.id), open = S.cur.status === "open";
@@ -217,13 +243,46 @@ addEventListener("keydown", e => {
   if (k) { e.preventDefault(); k(); }
 });
 
+/* ---------- add an email ---------- */
+async function showNew() {
+  const v = visit, d = await api("emails"); if (v !== visit) return;
+  const err = h("p", { class: "error", role: "alert" }), now = new Date(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const from = h("input", { required: true, maxlength: 200, autocomplete: "off" }), subject = h("input", { required: true, maxlength: 300, autocomplete: "off" }),
+    received = h("input", { type: "date", required: true, max: today, value: today }), body = h("textarea", { required: true, maxlength: 10000 }), send = h("button", { class: "main" }, "Read this email");
+  main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Add an email"),
+    h("p", { class: "lead" }, d.live ? "Live mode is on: this text will be sent to the Claude API and costs money. Do not paste anything your customer has not agreed to share."
+      : "Paste any shipping email to see how it is read. It stays on this computer. Without an API key it is read by the simple no-AI rules, which make mistakes."),
+    h("form", { class: "newmail", onsubmit: async ev => {
+      ev.preventDefault(); err.textContent = ""; send.disabled = true; send.textContent = "Reading…";
+      try { const e = await api("emails", { sender: from.value, subject: subject.value, body: body.value, received: received.value }); if (v === visit) go(e.id); }
+      catch (e) { err.textContent = e.message; send.disabled = false; send.textContent = "Read this email"; }
+    } }, h("label", {}, "From", from), h("label", {}, "Subject", subject), h("label", {}, "Email text", body), h("label", {}, "Received", received), err, h("div", { class: "acts" }, send))));
+}
+
+/* ---------- pilot use ---------- */
+async function showUsage() {
+  const v = visit, u = await api("usage"); if (v !== visit) return;
+  const time = s => s == null ? "None timed yet" : s < 90 ? `${Math.round(s)} ${Math.round(s) === 1 ? "second" : "seconds"}` : `${(s / 60).toFixed(1)} minutes`;
+  const row = (a, b) => h("tr", {}, h("th", { scope: "row" }, a), h("td", { class: "n" }, String(b)));
+  const list = (name, rows) => h("div", { class: "scroll data short" }, h("table", { class: "data" }, h("caption", { class: "sr" }, name), h("tbody", {}, rows)));
+  const fixed = Object.entries(u.corrected).sort((a, b) => b[1] - a[1]);
+  main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Pilot use"),
+    h("p", { class: "lead" }, "What people did on this copy of Quote Desk, counted from its own log. There are no real customers or staff here, so these numbers say nothing about time saved in a real office."),
+    h("h3", {}, "Time"), list("Time", [row("Typical time per approved email (target: 3 minutes or less)", time(u.median_seconds)), row("Approved emails that were timed", u.timed)]),
+    h("p", { class: "fine" }, "Time counts while the email is on screen and stops after a minute without activity."),
+    h("h3", {}, "Decisions"), list("Decisions", [row("Waiting", u.waiting), row("Approved", u.approved), row("Approved without correcting a detail", u.approved_unchanged), row("Approved after editing the reply", u.replies_edited),
+      row("Approved after checking unused words", u.warnings_checked), row("Set aside", u.set_aside), row("Decisions undone", u.reopened), row("Emails added by hand", u.added)]),
+    h("h3", {}, "Details people corrected most"),
+    fixed.length ? list("Corrections", fixed.map(([k, n]) => row(FIELD[k] || { added: "A missing shipment", removed: "An extra shipment" }[k], n))) : h("p", {}, "No corrections yet.")));
+}
+
 /* ---------- approved ---------- */
 async function showSent() {
   const v = visit, rows = await api("outbox");
   if (v !== visit) return;
   main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Approved replies"),
     h("p", { class: "lead" }, "Replies a person approved. This demo keeps them here and sends no email."),
-    rows.length ? rows.map(r => h("details", {}, h("summary", {}, h("b", {}, r.subject), ` to ${r.recipient}`), h("div", { class: "in" }, h("p", { class: "sentbody" }, r.body), h("p", { class: "fine" }, `Approved by ${r.approved_by}, ${new Date(r.approved_at).toLocaleString("en-GB")}`))))
+    rows.length ? rows.map(r => h("details", {}, h("summary", {}, h("b", {}, r.subject), ` to ${r.recipient}`), h("div", { class: "in" }, h("p", { class: "sentbody" }, r.body), h("p", { class: "fine" }, `Approved by ${r.approved_by}, ${new Date(r.approved_at).toLocaleString("en-GB")}. `, h("a", { href: "#desk/" + r.email_id }, "Open the email to undo this")))))
       : h("p", {}, "Nothing approved yet. ", h("a", { href: "#desk" }, "Go to the desk"), ".")));
 }
 
@@ -240,7 +299,7 @@ function cell(r) {
   if (r === undefined) return h("td", {}, notRun());
   if (r.of === 0) return h("td", { class: "none" }, "None in this set");
   const bar = h("i"); bar.style.width = 100 * r.rate + "%";
-  return h("td", { class: "n" }, h("b", {}, pct(r)), h("small", {}, ` ${r.right} of ${r.of}`), h("span", { class: "bar", "aria-hidden": "true", title: `Likely range ${Math.round(100 * r.range95[0])}% to ${Math.round(100 * r.range95[1])}%` }, bar));
+  return h("td", { class: "n" }, h("b", {}, pct(r)), h("small", {}, ` ${r.right} of ${r.of}`), h("span", { class: "bar", "aria-hidden": "true" }, bar), h("small", { class: "range" }, `likely ${Math.round(100 * r.range95[0])} to ${Math.round(100 * r.range95[1])}%`));
 }
 function table(caption, rows) {
   return h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": caption }, h("table", { class: "data" }, h("caption", { class: "sr" }, caption),
@@ -278,10 +337,20 @@ function drawResults() {
     h("p", { class: "fine" }, "“Attempts noticed” counts all emails, including the ones with nothing to notice. The no-AI version never raises this flag. It cannot follow instructions either, so its mistakes on those emails come from its word patterns."),
     h("h3", {}, "By field"), table("Accuracy by field", Object.entries(FIELD).map(([k, n]) => [n, x => cell(x.summary.per_field[k])])),
     h("h3", {}, "By kind of email"), table("Accuracy by kind of email", Object.entries(CAT).map(([k, n]) => [n, x => cell(x.summary.per_category[k])])),
+    h("h3", {}, "Warning about unused words"), unusedWarning(),
     h("h3", {}, "Every failure"),
     h("div", { class: "filters" }, pick("Version", failReader, KEYS.map(k => [k, NAMES[k]]), v => failReader = v), pick("Kind of email", failCat, [["", "All kinds"], ...Object.entries(CAT)], v => failCat = v)),
     !fr ? h("p", {}, "This version has not been run on these emails.") : [h("p", { class: "fine", "aria-live": "polite" }, `${shown.length} of ${fr.rows.length} emails have at least one mistake.`), shown.map(failure)]));
   scrollTo(0, y);
+}
+function unusedWarning() {
+  const w = R.unused_warning[setName], c = r => cell(r);
+  if (!w) return h("p", {}, "Not run on these emails.");
+  return [h("p", { class: "fine" }, "Code looks for shipping details in the email that the reading left out, and asks a person to check them before approving. It should fire on emails the no-AI version misread and stay quiet on the ones it read correctly."),
+    h("div", { class: "scroll" }, h("table", { class: "data" }, h("caption", { class: "sr" }, "Warning about unused words"), h("tbody", {},
+      h("tr", {}, h("th", { scope: "row" }, "Misread emails that got the warning (higher is better)"), c(w.misread_warned)),
+      h("tr", {}, h("th", { scope: "row" }, "Correct emails that got it anyway (lower is better)"), c(w.correct_warned))))),
+    h("p", { class: "fine" }, setName === "practice" ? "The warning was tuned on these emails, so this is its best case." : "The warning was written after the hidden results had been seen, so this is a weaker test than the reading scores above. It was run once and not adjusted afterwards.")];
 }
 function failure(r) {
   const f = r.fields.filter(x => !x.outcome.startsWith("right"));
@@ -297,13 +366,15 @@ function failure(r) {
 /* ---------- routing ---------- */
 let lastPage;
 async function route(ev) {
+  keepDraft();
   const [page, id] = (location.hash.slice(1) || "desk").split("/");
   if (lastPage && page !== lastPage) $("#toast").textContent = "";
   lastPage = page; visit++;
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = { sent: "Approved", results: "Results" }[page] ? `${{ sent: "Approved", results: "Results" }[page]}, Quote Desk` : "Quote Desk";
+  const name = { new: "Add email", sent: "Approved", results: "Results", usage: "Pilot use" }[page];
+  document.title = name ? name + ", Quote Desk" : "Quote Desk";
   const v = visit;
-  try { page === "sent" ? await showSent() : page === "results" ? await showResults() : await showDesk(Number(id) || null); }
+  try { page === "sent" ? await showSent() : page === "new" ? await showNew() : page === "usage" ? await showUsage() : page === "results" ? await showResults() : await showDesk(Number(id) || null); }
   catch (e) { if (v === visit) main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Something went wrong"), h("p", {}, e.message))); }
   if (ev) scrollTo(0, 0);
 }

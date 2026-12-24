@@ -172,7 +172,7 @@ def test_unusable_answer_goes_to_a_person(tmp_path, stop):
 
 
 def test_wrong_model_is_not_recorded(tmp_path):
-    with pytest.raises(claude_reader.NeedsPerson):
+    with pytest.raises(claude_reader.ServiceProblem):
         claude_reader.read(MAIL, "v2", client=FakeClient(model="other"), folder=tmp_path)
     assert not list(tmp_path.glob("v2/*.json"))
 
