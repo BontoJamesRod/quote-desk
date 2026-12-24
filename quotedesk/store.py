@@ -106,7 +106,8 @@ def must_tick(row):
 
     Measured on the saved readings: with the no-AI rules the warning finds most mistakes. With Claude it fired on 1 of 7 misread
     emails and 63 of 165 correct ones. A box people tick every time is a box nobody reads, so for Claude it is only shown."""
-    return json.loads(row["reader"])["reader"] != "claude"
+    r = json.loads(row["reader"])
+    return r["reader"] != "claude" or r["source"] == "claude_app"  # there the model is unknown, so nothing has been measured
 
 
 def summary(row):
@@ -335,6 +336,49 @@ def read_again(eid, revision, who):
         cur.update(reading)
         con.execute("UPDATE emails SET original=?, reader=? WHERE id=?", (json.dumps(reading, ensure_ascii=False), json.dumps(meta), eid))
     return _change(eid, revision, who, "read_again", {}, fn)
+
+
+def _touched(con, row):
+    """True once a person has done anything to the email."""
+    return row["status"] != "open" or bool(con.execute(
+        "SELECT 1 FROM audit WHERE email_id=? AND action NOT IN ('add_email','read_again','claude_reading')", (row["id"],)).fetchone())
+
+
+def next_unread():
+    """The oldest email Claude has not read and no person has touched."""
+    con = connect(read_only=True)
+    try:
+        rows = [r for r in con.execute("SELECT * FROM emails WHERE status='open' ORDER BY id")
+                if json.loads(r["reader"])["reader"] != "claude" and not _touched(con, r)]
+        return {"id": rows[0]["id"], "revision": rows[0]["revision"], "email": json.loads(rows[0]["email"]), "waiting": len(rows)} if rows else None
+    finally:
+        con.close()
+
+
+def save_reading(eid, revision, data):
+    """Store a reading made by the user's own Claude app. A person's work is never replaced."""
+    try:
+        reading = claude_reader._checked(data)
+    except claude_reader.NeedsPerson as e:
+        raise Problem(str(e)) from e
+    if len(reading["shipments"]) > 10:
+        raise Problem("Ten shipments is the limit for one email.")
+    if reading["is_quote_request"] and not reading["shipments"]:
+        raise Problem("A quote request needs at least one shipment. Leave unknown details empty.")
+    dropped = []
+
+    def fn(con, row, cur):
+        if _touched(con, row):
+            raise Problem("A person has already worked on this email, so the reading was not saved.", 409)
+        if json.loads(row["reader"])["reader"] == "claude":
+            raise Problem("Claude has already read this email.", 409)
+        checked = verify(reading, json.loads(row["email"]))
+        dropped.extend(checked["dropped_quotes"])
+        cur.clear()
+        cur.update(checked)
+        meta = {"reader": "claude", "source": "claude_app", "seconds": None, "usd": None, "model": None}
+        con.execute("UPDATE emails SET original=?, reader=? WHERE id=?", (json.dumps(checked, ensure_ascii=False), json.dumps(meta), eid))
+    return {**_change(eid, revision, "Claude app", "claude_reading", {}, fn), "dropped": [x["quote"] for x in dropped]}
 
 
 def usage():

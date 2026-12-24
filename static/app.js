@@ -70,6 +70,7 @@ function drawDesk() {
 }
 function readerNote(r) {
   if (r.source === "claude_code") return "Read by Claude. This sample email was read earlier by a Claude Code agent, not by the paid API. Check every detail against the email.";
+  if (r.source === "claude_app") return "Read by Claude in your own Claude app. Quote Desk cannot tell which model was used. Check every detail against the email.";
   if (r.reader === "claude") return `Read by Claude (${r.source === "recorded" ? "a recorded real response" : "live"}). Check every detail against the email.`;
   if (r.reader === "rules") return "Read by the simple no-AI rules, because there is no Claude reading of it. Expect mistakes and correct them.";
   return "This email could not be read automatically. Please fill in the details yourself.";
@@ -81,6 +82,7 @@ function work(d) {
     h("div", { class: "top" }, h("h2", {}, d.subject), h("p", {}, d.route === "Not a quote request" ? "Not read as a quote request" : d.route)),
     h("p", { class: "reader" }, readerNote(d.reader)),
     d.reader.reader === "none" && open && h("p", { class: "warn" }, d.reader.note + " ", h("button", { onclick: () => act("read-again", {}, "Read again.") }, "Try reading again")),
+    open && d.reader.reader === "rules" && h("p", { class: "reader" }, h("button", { class: "plain again", onclick: async () => { await route(); toast($(".again") ? "No Claude reading yet. Ask your Claude app to read the waiting Quote Desk emails." : "Claude’s reading is in. Check it before approving."); } }, "Check for a Claude reading")),
     d.flagged && h("p", { class: "warn" }, "This email contains text that tries to give instructions to the AI. It was ignored. Check the details with extra care."),
     h("div", { class: "pair" }, mail(d), h("div", {},
       d.shipments.length ? h("div", { class: "panel" }, d.shipments.map((s, i) => shipment(d, s, i, open)),
@@ -253,7 +255,7 @@ async function showNew() {
     received = h("input", { type: "date", required: true, max: today, value: today }), body = h("textarea", { required: true, maxlength: 10000 }), send = h("button", { class: "main" }, "Read this email");
   main.replaceChildren(h("div", { class: "page" }, h("h2", {}, "Add an email"),
     h("p", { class: "lead" }, d.live ? "Live mode is on: this text will be sent to the Claude API and costs money. Do not paste anything your customer has not agreed to share."
-      : "Paste any shipping email to see how it is read. It stays on this computer. Without an API key it is read by the simple no-AI rules, which make mistakes."),
+      : "Paste any shipping email to see how it is read. It stays on this computer. Without an API key it is first read by the simple no-AI rules, which make mistakes. If you connected your Claude app (see the README), ask it to “read the waiting Quote Desk emails”. The email text then goes to Claude."),
     h("form", { class: "newmail", onsubmit: async ev => {
       ev.preventDefault(); err.textContent = ""; send.disabled = true; send.textContent = "Reading…";
       try { const e = await api("emails", { sender: from.value, subject: subject.value, body: body.value, received: received.value }); if (v === visit) go(e.id); }

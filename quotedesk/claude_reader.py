@@ -142,7 +142,28 @@ def parse(raw):
     return _checked(data)
 
 
+def misfit(data, schema=SCHEMA, at="reading"):
+    """The first place where data does not fit the schema, or None. Covers only the schema features used above."""
+    if "anyOf" in schema:
+        return None if any(misfit(data, s, at) is None for s in schema["anyOf"]) else f"{at} has a value that is not allowed"
+    kinds = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None), "integer": int, "number": (int, float)}
+    if not isinstance(data, kinds[schema["type"]]) or isinstance(data, bool) and schema["type"] in ("integer", "number"):
+        return f"{at} should be of type {schema['type']}"
+    if "enum" in schema and data not in schema["enum"]:
+        return f"{at} should be one of {schema['enum']}"
+    if schema["type"] == "object":
+        if set(data) != set(schema["properties"]):
+            return f"{at} should have exactly these keys: {list(schema['properties'])}"
+        return next((m for k, s in schema["properties"].items() if (m := misfit(data[k], s, f"{at}.{k}"))), None)
+    if schema["type"] == "array":
+        return next((m for i, x in enumerate(data) if (m := misfit(x, schema["items"], f"{at}[{i}]"))), None)
+    return None
+
+
 def _checked(data):
+    problem = misfit(data)
+    if problem:
+        raise NeedsPerson(f"Claude's answer did not have the expected shape: {problem}.")
     try:
         return convert(data)
     except (TypeError, ValueError, KeyError, AttributeError) as e:

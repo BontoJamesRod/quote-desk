@@ -97,19 +97,38 @@ python -m evals.run v2 --hard
 - The code stops before a call that could take total spending past US$15.
 - Each response is saved in `recordings/`. After that, replay works without a key and costs nothing.
 
-## Ask Claude about open quotes
+## Connect your own Claude app
 
-The MCP server has three read-only tools: list open quotes, show one quote, and count the desk's work.
-Start the app once first, then add this to Claude Desktop's config, using your own full paths:
+No API key needed. Your Claude app does the reading, within your plan's normal limits. There are two connectors:
+
+| Connector | What it can do |
+|---|---|
+| `quotedesk.mcp_server` | Look only: list open quotes, show one quote, count the desk's work |
+| `quotedesk.reader_mcp` | Read waiting emails and save the reading. **It cannot approve, correct or send anything, and it never replaces a person's work** |
+
+Start the app once first. In Claude Desktop, open Settings, Developer, Edit Config, and add this with your own full paths. Then restart Claude Desktop.
 
 ```json
-{"mcpServers": {"quote-desk": {
-  "command": "C:\\quote-desk\\.venv\\Scripts\\python.exe",
-  "args": ["-m", "quotedesk.mcp_server"],
-  "env": {"PYTHONPATH": "C:\\quote-desk"}}}}
+{"mcpServers": {
+  "quote-desk": {
+    "command": "C:\\quote-desk\\.venv\\Scripts\\python.exe",
+    "args": ["-m", "quotedesk.mcp_server"],
+    "env": {"PYTHONPATH": "C:\\quote-desk"}},
+  "quote-desk-reader": {
+    "command": "C:\\quote-desk\\.venv\\Scripts\\python.exe",
+    "args": ["-m", "quotedesk.reader_mcp"],
+    "env": {"PYTHONPATH": "C:\\quote-desk"}}}}
 ```
 
-Try: "Which open quotes still need details from the customer?"
+1. Paste an email with **Add email**. The no-AI rules read it first.
+2. In Claude, ask: "Read the waiting Quote Desk emails."
+3. Back in Quote Desk, press **Check for a Claude reading**, then check and approve it as usual.
+
+I tried this route once, with a fresh Claude Code agent and three new invented emails. It read all three correctly by my own check. On "520 kg for every
+pallet", the no-AI rules had priced PHP 4,680; with Claude's reading the rate table gave the right PHP 18,720. Three emails is a trial, not a score.
+
+The email text goes to Claude, so only use emails you are allowed to share. Quote Desk cannot tell which Claude model you used, and the
+scores above do not cover this route.
 
 ## Tests
 
@@ -119,8 +138,8 @@ python -m pytest
 python tests/browser_check.py
 ```
 
-69 tests, plus 77 checks in real Microsoft Edge at 1366 and 390 pixels wide. GitHub Actions runs them on each change to `main`. The paid API path
-is tested with a stand-in, so those tests show the plumbing works, not that the API was called. The MCP server was tested with
+85 tests, plus 81 checks in real Microsoft Edge at 1366 and 390 pixels wide. GitHub Actions runs them on each change to `main`. The paid API path
+is tested with a stand-in, so those tests show the plumbing works, not that the API was called. Both connectors were tested with
 a real MCP client, but not inside Claude Desktop.
 
 ## Known limits
@@ -130,7 +149,7 @@ a real MCP client, but not inside Claude Desktop.
   before any version read it. I reviewed those answers first and changed none. Neither set is fully independent.
 - The improved prompt was written from the answer rules, before the first prompt was scored. It was not changed after any result.
 - Each prompt has now read every set once. Anyone who tunes a prompt from here needs new hidden emails. Runs are logged in `evals/*_runs.jsonl`.
-- An email you paste yourself is read by the no-AI rules unless you turn on the paid API.
+- An email you paste yourself is read by the no-AI rules until you connect your Claude app or turn on the paid API.
 - If Claude declines an email, it goes to a person. I left out automatic fallback to another model, so one score always means one model.
 - The unused-words warning was written after the hidden results were seen, so its hidden score is a weaker test.
 - There is no sign-in, real email, volume pricing or attachment support.
@@ -144,5 +163,5 @@ a real MCP client, but not inside Claude Desktop.
 | [docs/HANDOVER.md](docs/HANDOVER.md) | One page for the customer |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 2-minute demo |
 | [evals/ANSWER_RULES.md](evals/ANSWER_RULES.md) | How correct answers were decided |
-| `quotedesk/` | App, readers, checks, rates, MCP server |
+| `quotedesk/` | App, readers, checks, rates, two MCP connectors |
 | `evals/` | Emails, scorer, results |

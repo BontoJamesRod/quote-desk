@@ -54,7 +54,7 @@ Claude was then scored through Claude Code agents, on 86 emails with two prompts
 | The paid API has never been called, so its cost and speed are unknown | About US$5 by my estimate |
 | Claude wrote the emails it is scored on, so the scores probably flatter it | Real customer emails with answers agreed by two staff |
 | Nobody but the author has checked the answers | A second person, ideally one who speaks Tagalog |
-| Pasted emails are read by the no-AI rules, which are poor on real-looking emails (19.2%) | The paid API |
+| The Claude app connector has not been tried inside Claude Desktop | Someone adding it to their own Claude Desktop settings |
 | The block on promises is a word list, so a new wording could pass | A person still reads every reply |
 | No sign-in, so every action is logged as "Demo user" | The customer's own sign-in system |
 | No licence file, so others may look but not reuse | The owner's choice |
