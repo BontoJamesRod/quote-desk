@@ -2,6 +2,7 @@
 from __future__ import annotations
 import copy
 import datetime as dt
+import re
 from .schema import (FIELDS, HANDLING, MODES, PACKAGES, UNITS, full_text, is_empty, norm_place)
 from .rates import price
 
@@ -40,6 +41,20 @@ def before_email(ready, email):
     return bool(ready) and ready < email["received"]
 
 
+TWO_WAY = re.compile(r"(?<![\d/-])(\d{1,2})[/-](\d{1,2})(?:[/-]\d{2,4})?(?![\d/-])")
+
+
+def date_doubt(shipment, email):
+    """Why a ready date needs a person, or None. 11/12 is 12 November to some customers and 11 December to others."""
+    if before_email(shipment["fields"]["ready_date"], email):
+        return "This date is before the email arrived. Correct it."
+    for q in shipment["evidence"].get("ready_date", []):
+        for a, b in TWO_WAY.findall(q):
+            if a != b and 1 <= int(a) <= 12 and 1 <= int(b) <= 12:
+                return f"{a}/{b} could mean two different days. Correct it, or save it again if you are sure."
+    return None
+
+
 def verify(reading, email):
     """Clean values and keep only quotes that are really in the email. A value with no real quote is marked unsupported."""
     text = full_text(email)
@@ -59,7 +74,7 @@ def verify(reading, email):
             s["fields"][k] = [] if k == "handling" else None
             s["evidence"].pop(k, None)
         s["unsupported"] = [k for k in FIELDS if not is_empty(k, s["fields"][k]) and not s["evidence"].get(k)]
-        if before_email(s["fields"]["ready_date"], email) and "ready_date" not in s["unsupported"]:
+        if s["fields"]["ready_date"] and date_doubt(s, email) and "ready_date" not in s["unsupported"]:
             s["unsupported"].append("ready_date")
     return r
 

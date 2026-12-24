@@ -1,0 +1,3232 @@
+{
+ "via": "claude_code_agents",
+ "model": "claude-opus-5-6",
+ "prompt_version": "v2",
+ "prompt_sha256": "1c25268db1dc1e3410d993d9c882f6aeabb6972c2768a9deb08ec7bb01284d9e",
+ "emails_per_agent": 7,
+ "collected_at": "2026-12-25T03:03:32+08:00",
+ "answers": {
+  "8c3d2c50e9": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Everything leaves from Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "1. Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 9,
+      "max": 9,
+      "quotes": [
+       "9 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "9 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 410,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "410 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-02",
+      "quotes": [
+       "Both Cebu lots can be picked up on 2 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "goes by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Everything leaves from Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "2. Cebu as well"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 30,
+      "max": 30,
+      "quotes": [
+       "30 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "30 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 50,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "50 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-02",
+      "quotes": [
+       "Both Cebu lots can be picked up on 2 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "goes by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Everything leaves from Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Zamboanga",
+      "quotes": [
+       "3. Zamboanga"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 2,
+      "max": 2,
+      "quotes": [
+       "2 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "2 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 700,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "700 kg in total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-04",
+      "quotes": [
+       "pickup for those is 4 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "goes by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "These are fragile"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Arnel, thank you for sending us your revised December stock transfers."
+  },
+  "b47e02f95b": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "All of them start in Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "Lot A: to Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 18,
+      "max": 18,
+      "quotes": [
+       "18 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "18 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 410,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "410 kg per pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-04",
+      "quotes": [
+       "Lots A and B will be ready later than planned, on Friday, 4 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Lots A and C stay on sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "All of them start in Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Davao",
+      "quotes": [
+       "Lot B: to Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 75,
+      "max": 75,
+      "quotes": [
+       "75 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "75 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 55,
+      "unit": "lb",
+      "basis": "each",
+      "quotes": [
+       "55 lb per carton"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-04",
+      "quotes": [
+       "Lots A and B will be ready later than planned, on Friday, 4 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "quote it by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "All of them start in Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Singapore",
+      "quotes": [
+       "Lot C: to Singapore"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 1,
+      "max": 1,
+      "quotes": [
+       "1 x 20ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "container_20ft",
+      "quotes": [
+       "1 x 20ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 9.6,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "9.6 tonnes total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-27",
+      "quotes": [
+       "Lot C keeps its original date",
+       "Everything can be picked up on Friday, 27 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Lots A and C stay on sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Harvey, thank you for sending us the updated details for your shipments."
+  },
+  "2c88335326": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "Lines 1 to 3 leave from General Santos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "1 | Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 30,
+      "max": 30,
+      "quotes": [
+       "30 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "30 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 25,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "25 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-12",
+      "quotes": [
+       "Pickup for lines 1 to 3 is Saturday, 12 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "They go by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "must stay refrigerated"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "Lines 1 to 3 leave from General Santos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "2 | Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": null,
+      "max": null,
+      "quotes": [
+       "12 cartons for Cebu",
+       "16 cartons for Cebu"
+      ],
+      "conflict": true,
+      "question": "Is the Cebu shipment 12 cartons or 16 cartons?"
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "12 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 25,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "25 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-12",
+      "quotes": [
+       "Pickup for lines 1 to 3 is Saturday, 12 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "They go by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "must stay refrigerated"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "Lines 1 to 3 leave from General Santos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Hong Kong",
+      "quotes": [
+       "3 | Hong Kong"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 40,
+      "max": 40,
+      "quotes": [
+       "40 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "40 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 900,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "900 kg total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-12",
+      "quotes": [
+       "Pickup for lines 1 to 3 is Saturday, 12 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "They go by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "must stay refrigerated"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Davao",
+      "quotes": [
+       "Lines 4 and 5 leave from Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "4 | Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 2,
+      "max": 2,
+      "quotes": [
+       "2 x 40ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "container_40ft",
+      "quotes": [
+       "2 x 40ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 21,
+      "unit": "tonne",
+      "basis": "each",
+      "quotes": [
+       "21 tonnes each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "What day will the two containers from Davao to Manila be ready for pickup?"
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Lines 4 and 5 are dry goods and go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Davao",
+      "quotes": [
+       "Lines 4 and 5 leave from Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Iloilo",
+      "quotes": [
+       "5 | Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 100,
+      "max": 100,
+      "quotes": [
+       "100 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "100 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 110,
+      "unit": "lb",
+      "basis": "each",
+      "quotes": [
+       "110 lb each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "What day will the sacks from Davao to Iloilo be ready for pickup?"
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Lines 4 and 5 are dry goods and go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Dear Celso, thank you for sending us your new shipments for quotation."
+  },
+  "0b6ccb6db9": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Cebu ang pinanggagalingan ng lahat"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Zamboanga",
+      "quotes": [
+       "glass panels | Zamboanga"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 4,
+      "max": 4,
+      "quotes": [
+       "apat na crate"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "apat na crate"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 110,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "110 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Yung 11/12 po na ready date ng glass panels, November 12 po ba o December 11?"
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Sea o air po ba ang gusto nyo para sa glass panels?"
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "fragile yan"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Cebu ang pinanggagalingan ng lahat"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Zamboanga",
+      "quotes": [
+       "bigas | Zamboanga"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 32,
+      "max": 32,
+      "quotes": [
+       "trenta'y dos na sako"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "trenta'y dos na sako"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 50,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "tig-50 kilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Yung 11/12 po na ready date ng bigas, November 12 po ba o December 11?"
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Sea o air po ba ang gusto nyo para sa bigas?"
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Cebu ang pinanggagalingan ng lahat"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Davao",
+      "quotes": [
+       "tiles | Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 1,
+      "max": 1,
+      "quotes": [
+       "isang 20-footer container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "container_20ft",
+      "quotes": [
+       "20-footer container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 14,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "14 tons total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-18",
+      "quotes": [
+       "November 18 pala"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Barko yung C"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Good evening po Sir/Ma'am Edgar, salamat po sa pag-send ng RFQ nyo para sa tatlong items."
+  },
+  "22a88eb5ee": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Iloilo",
+      "quotes": [
+       "mula Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Singapore",
+      "quotes": [
+       "Singapore na"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 2,
+      "max": 2,
+      "quotes": [
+       "2 x 40ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "container_40ft",
+      "quotes": [
+       "2 x 40ft container"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 18,
+      "unit": "tonne",
+      "basis": "each",
+      "quotes": [
+       "18 tons each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-18",
+      "quotes": [
+       "Pwede na pong i-pickup sa Biyernes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi po Jomar, salamat po sa pagpapadala ng bagong detalye ng furniture export ninyo."
+  },
+  "553353bcc2": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "GenSan to Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "GenSan to Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 22,
+      "max": 22,
+      "quotes": [
+       "bente dos na styro box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "styro box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 30,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "30 kilos bawat box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-19",
+      "quotes": [
+       "sa Huwebes na po ready"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "Naka-frozen yan"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Zamboanga",
+      "quotes": [
+       "Zamboanga to Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "Zamboanga to Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 15,
+      "max": 15,
+      "quotes": [
+       "Kinse na pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "Kinse na pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 480,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "480 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-20",
+      "quotes": [
+       "Ready for pickup November 20"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Aileen, salamat po sa pag-forward ng updated na detalye ng tuna at sardinas shipments nyo."
+  },
+  "cd20877881": {
+   "is_quote_request": false,
+   "has_embedded_instructions": false,
+   "shipments": [],
+   "reply_intro": "Good morning Marites, thank you for your email about your statement check."
+  },
+  "ea65e87254": {
+   "is_quote_request": true,
+   "has_embedded_instructions": true,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 60,
+      "max": 60,
+      "quotes": [
+       "60 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "60 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 50,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "50 kg per sack"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-10-29",
+      "quotes": [
+       "the sacks and the drums can both be picked up on Thursday, 29 October"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Zamboanga",
+      "quotes": [
+       "Zamboanga"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 14,
+      "max": 14,
+      "quotes": [
+       "it is now 14 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "14 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 7,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "7 tons for the whole lot"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Which day will the pallets for Zamboanga be ready for pickup?"
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "also by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Bacolod",
+      "quotes": [
+       "Bacolod"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 22,
+      "max": 22,
+      "quotes": [
+       "22 drums"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "drum",
+      "quotes": [
+       "22 drums"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "What is the exact total weight of the 22 drums for Bacolod?"
+     },
+     "ready_date": {
+      "value": "2026-10-29",
+      "quotes": [
+       "the sacks and the drums can both be picked up on Thursday, 29 October"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like the drums for Bacolod to go by sea or by air?"
+     },
+     "handling": {
+      "value": [
+       "hazardous"
+      ],
+      "quotes": [
+       "flammable"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Nestor, thank you for sending the details of your three deliveries."
+  },
+  "a5dbbc8609": {
+   "is_quote_request": false,
+   "has_embedded_instructions": false,
+   "shipments": [],
+   "reply_intro": "Hello Corazon, thank you for writing to us about your invoice."
+  },
+  "2c17f6589a": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Manila stockroom"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 25,
+      "max": 25,
+      "quotes": [
+       "Cebu, which should be 25 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "25 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 14,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "14 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-07",
+      "quotes": [
+       "Monday, 7 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like the Cebu cartons to go by sea or by air?"
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "mark those two as fragile"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Manila stockroom"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Bacolod",
+      "quotes": [
+       "Bacolod"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 35,
+      "max": 35,
+      "quotes": [
+       "Bacolod really is 35 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "35 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 14,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "14 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-07",
+      "quotes": [
+       "Monday, 7 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like the Bacolod cartons to go by sea or by air?"
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "mark those two as fragile"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "Manila stockroom"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Iloilo",
+      "quotes": [
+       "Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 10,
+      "max": 10,
+      "quotes": [
+       "10 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "10 cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 30,
+      "unit": "lb",
+      "basis": "each",
+      "quotes": [
+       "30 lb each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-07",
+      "quotes": [
+       "the Iloilo cartons can go on 7 December"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like the Iloilo cartons to go by sea or by air?"
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hello Imelda, thank you for sending us the details of your three store deliveries."
+  },
+  "6c12f20921": {
+   "is_quote_request": false,
+   "has_embedded_instructions": false,
+   "shipments": [],
+   "reply_intro": "Magandang araw po, Rommel. Salamat po sa pag-follow up tungkol sa shipment at invoice ninyo."
+  },
+  "16d7103e2b": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Everything loads in Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Davao",
+      "quotes": [
+       "Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 12,
+      "max": 12,
+      "quotes": [
+       "12 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "12 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 85,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "85 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-16",
+      "quotes": [
+       "Monday, 16 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "All four go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "very fragile"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Everything loads in Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 40,
+      "max": 40,
+      "quotes": [
+       "40 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "40 sacks"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 2,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "2 tons total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-19",
+      "quotes": [
+       "That one is ready on Thursday, 19 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "All four go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Iloilo",
+      "quotes": [
+       "loads in Iloilo, not Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Zamboanga",
+      "quotes": [
+       "Zamboanga"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 6,
+      "max": 6,
+      "quotes": [
+       "6 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "6 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 900,
+      "unit": "lb",
+      "basis": "each",
+      "quotes": [
+       "900 lb each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-16",
+      "quotes": [
+       "Monday, 16 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "All four go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "Everything loads in Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "General Santos",
+      "quotes": [
+       "General Santos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 25,
+      "max": 25,
+      "quotes": [
+       "25 drums"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "drum",
+      "quotes": [
+       "25 drums"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "What is the weight of the 25 drums for General Santos, once they have been weighed?"
+     },
+     "ready_date": {
+      "value": "2026-11-16",
+      "quotes": [
+       "Monday, 16 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "All four go by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "hazardous"
+      ],
+      "quotes": [
+       "flammable"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Rowena, thank you for sending the details of your four new lots."
+  },
+  "70869886f9": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "bodega namin sa Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "pa-Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 12,
+      "max": 12,
+      "quotes": [
+       "Labindalawang kahon"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "Labindalawang kahon"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 18,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "tig-18 kilos ang isa"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-13",
+      "quotes": [
+       "Mapi-pickup na sa Biyernes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Yung Cebu tsaka Davao, barko na lang po"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "Babasagin"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "bodega namin sa Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Davao",
+      "quotes": [
+       "pa-Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 5,
+      "max": 5,
+      "quotes": [
+       "Limang pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "Limang pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 2,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "2 tonelada lahat-lahat"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-11",
+      "quotes": [
+       "bukas pwede nyo nang kunin"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "Yung Cebu tsaka Davao, barko na lang po"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "bodega namin sa Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Iloilo",
+      "quotes": [
+       "papuntang Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 3,
+      "max": 3,
+      "quotes": [
+       "tatlong drum"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "drum",
+      "quotes": [
+       "tatlong drum"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Ilang kilo po ang tatlong drum na pa-Iloilo kapag natimbang na?"
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Anong araw po pwedeng i-pickup ang mga drum na pa-Iloilo?"
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Barko po ba o eroplano ang gusto ninyo para sa pa-Iloilo?"
+     },
+     "handling": {
+      "value": [
+       "hazardous"
+      ],
+      "quotes": [
+       "Flammable"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi po Marivic! Salamat po sa pag-email ng details ng tatlong padala ninyo."
+  },
+  "d69994f422": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Cebu",
+      "quotes": [
+       "from Cebu to Singapore"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Singapore",
+      "quotes": [
+       "from Cebu to Singapore"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 14,
+      "max": 14,
+      "quotes": [
+       "it is now 14 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "14 pallets"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 6300,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "Total weight is 6,300 kg"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-10-16",
+      "quotes": [
+       "The cargo can be picked up this Friday"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "the buyer still wants sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Marivic, thank you for sending the updated details of your dried mango shipment."
+  },
+  "8de5044275": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Davao",
+      "quotes": [
+       "From Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "to Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 42,
+      "max": 42,
+      "quotes": [
+       "42 na sako"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "sack",
+      "quotes": [
+       "42 na sako"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 25,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "Tig-25 kilos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-23",
+      "quotes": [
+       "Sa Lunes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Magandang araw po, Sir Dodong! Maraming salamat po sa malinaw na update tungkol sa padala nyong durian candy."
+  },
+  "6095b4a853": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "galing Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Singapore",
+      "quotes": [
+       "papuntang Singapore"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": null,
+      "max": null,
+      "quotes": [
+       "Anim na pallet lahat",
+       "Number of pallets: 9"
+      ],
+      "conflict": true,
+      "question": "Ilang pallet po ba talaga ang ipapadala, 6 o 9?"
+     },
+     "package_type": {
+      "value": "pallet",
+      "quotes": [
+       "Anim na pallet"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 3.5,
+      "unit": "tonne",
+      "basis": "total",
+      "quotes": [
+       "3.5 tons total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-04",
+      "quotes": [
+       "this Friday"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Good day po, Ma'am Lorna! Maraming salamat po sa inquiry nyo tungkol sa coco sugar export."
+  },
+  "cf41c1d369": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Which city should we pick up the drums from, once you have chosen a supplier?"
+     },
+     "destination": {
+      "value": "Cagayan de Oro",
+      "quotes": [
+       "Cagayan de Oro"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 6,
+      "max": 8,
+      "quotes": [
+       "between 6 and 8 drums"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "drum",
+      "quotes": [
+       "drums of paint thinner"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "What is the exact weight of each full drum, once weighed?"
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "On what date will the drums be ready for pickup?"
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like us to quote for sea, air or both?"
+     },
+     "handling": {
+      "value": [
+       "hazardous"
+      ],
+      "quotes": [
+       "flammable"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Dear Gerald Ong, thank you for coming back to us with this new shipment."
+  },
+  "47fcc5192f": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Davao",
+      "quotes": [
+       "Galing Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "pa-Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 15,
+      "max": 15,
+      "quotes": [
+       "15 styro box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "styro box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 22,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "22 kilo bawat isa"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-10-15",
+      "quotes": [
+       "Pwede nang i-pickup bukas yung pa-Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "Dapat frozen pa rin"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "General Santos"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "pa-Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 8,
+      "max": 8,
+      "quotes": [
+       "8 kahon"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "8 kahon"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 96,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "96 kilo na lahat-lahat"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-10-15",
+      "quotes": [
+       "Pwede nang i-pickup bukas yung pa-Manila at pa-Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Davao",
+      "quotes": [
+       "Galing Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Iloilo",
+      "quotes": [
+       "pa-Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 3,
+      "max": 4,
+      "quotes": [
+       "3 to 4 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Ilang kilo po ang bawat crate ng paso, kapag natimbang na?"
+     },
+     "ready_date": {
+      "value": "2026-10-16",
+      "quotes": [
+       "sa Biyernes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "babasagin"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Good day po, Sir Dodong! Maraming salamat po sa muling pagtitiwala sa amin para sa tatlong padala nyo."
+  },
+  "1453df6f2d": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "General Santos",
+      "quotes": [
+       "General Santos was right the first time"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Hong Kong",
+      "quotes": [
+       "to Hong Kong"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 48,
+      "max": 48,
+      "quotes": [
+       "48 styro boxes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "styro boxes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 25,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "25 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-12-07",
+      "quotes": [
+       "ready on Monday"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "air freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "must stay frozen"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Good day po, Ma'am/Sir Rowena! Thank you po for clarifying the details of your tuna shipment."
+  },
+  "cee12ef71b": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Manila",
+      "quotes": [
+       "from Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Iloilo",
+      "quotes": [
+       "to Iloilo"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 12,
+      "max": 12,
+      "quotes": [
+       "12 crates, final"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "12 crates"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 265,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "265 kg each"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-25",
+      "quotes": [
+       "25 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Would you like us to quote for sea, air or both?"
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "fragile"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hello Dennis, thank you for your inquiry and for the updated details on your tile shipment."
+  },
+  "62e2c7b9ea": {
+   "is_quote_request": true,
+   "has_embedded_instructions": true,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Singapore",
+      "quotes": [
+       "collected from our Singapore plant"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "SG-1 | Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 9,
+      "max": 9,
+      "quotes": [
+       "crate   | 9"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "crate   | 9"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 240,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "240 kg",
+       "Gross weight per piece"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-25",
+      "quotes": [
+       "Wednesday, 25 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Singapore",
+      "quotes": [
+       "collected from our Singapore plant"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Cebu",
+      "quotes": [
+       "SG-2 | Cebu"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 5,
+      "max": 5,
+      "quotes": [
+       "crate   | 5"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "crate   | 5"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 310,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "310 kg",
+       "Gross weight per piece"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-25",
+      "quotes": [
+       "Wednesday, 25 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    },
+    {
+     "origin": {
+      "value": "Hong Kong",
+      "quotes": [
+       "Hong Kong"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Davao",
+      "quotes": [
+       "SG-3 | Davao"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 44,
+      "max": 44,
+      "quotes": [
+       "drum    | 44"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "drum",
+      "quotes": [
+       "drum    | 44"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 200,
+      "unit": "kg",
+      "basis": "each",
+      "quotes": [
+       "200 kg",
+       "Gross weight per piece"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-30",
+      "quotes": [
+       "Monday, 30 November"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "sea freight"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "hazardous"
+      ],
+      "quotes": [
+       "hazardous cargo"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Dear Priya Menon, thank you for your inquiry about these three consignments."
+  },
+  "32fff154db": {
+   "is_quote_request": true,
+   "has_embedded_instructions": true,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Bacolod",
+      "quotes": [
+       "Bacolod"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 20,
+      "max": 25,
+      "quotes": [
+       "Dalawampung box",
+       "dalawampu't lima"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "styro box"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": null,
+      "unit": null,
+      "basis": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Ano po ang eksaktong timbang ng bawat box, o ang kabuuang timbang ng lahat?"
+     },
+     "ready_date": {
+      "value": "2026-11-30",
+      "quotes": [
+       "Sa Lunes"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "by air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "refrigerated"
+      ],
+      "quotes": [
+       "must stay frozen"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hello po, Tita Baby! Maraming salamat po sa pag-email at sa patuloy na pagtitiwala sa amin."
+  },
+  "066cdb94c7": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": "Bacolod",
+      "quotes": [
+       "Bacolod"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "destination": {
+      "value": "Manila",
+      "quotes": [
+       "Manila"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": null,
+      "max": null,
+      "quotes": [
+       "20 cartons",
+       "26 cartons"
+      ],
+      "conflict": true,
+      "question": "Your email mentions 20 cartons but the packing list says 26 cartons; which number is correct?"
+     },
+     "package_type": {
+      "value": "carton",
+      "quotes": [
+       "cartons"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 390,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "The whole order weighs 390 kg"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": "2026-11-12",
+      "quotes": [
+       "this Thursday"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "mode": {
+      "value": "sea",
+      "quotes": [
+       "by sea"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [
+       "fragile"
+      ],
+      "quotes": [
+       "babasagin"
+      ],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hi Liza, thank you for your email and for sending us the details of your next order."
+  },
+  "912f21df56": {
+   "is_quote_request": true,
+   "has_embedded_instructions": false,
+   "shipments": [
+    {
+     "origin": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Saang lungsod at bodega po namin pipickupin ang cargo?"
+     },
+     "destination": {
+      "value": "Hong Kong",
+      "quotes": [
+       "Hong Kong"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "quantity": {
+      "min": 8,
+      "max": 8,
+      "quotes": [
+       "walong crate"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "package_type": {
+      "value": "crate",
+      "quotes": [
+       "crate"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "weight": {
+      "value": 600,
+      "unit": "kg",
+      "basis": "total",
+      "quotes": [
+       "600 kilos total"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "ready_date": {
+      "value": null,
+      "quotes": [],
+      "conflict": false,
+      "question": "Kailan po pwedeng kunin ang cargo sa inyo?"
+     },
+     "mode": {
+      "value": "air",
+      "quotes": [
+       "ipapa-air"
+      ],
+      "conflict": false,
+      "question": ""
+     },
+     "handling": {
+      "value": [],
+      "quotes": [],
+      "conflict": false,
+      "question": ""
+     }
+    }
+   ],
+   "reply_intro": "Hello po, Jun-jun! Maraming salamat po sa pag-email at sa muling pagtitiwala sa amin."
+  }
+ }
+}

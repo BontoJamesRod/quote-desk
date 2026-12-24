@@ -9,7 +9,7 @@ def test_changed_hidden_file_is_refused(tmp_path, monkeypatch):
     (tmp_path / "hidden_lock.json").write_text(json.dumps({"sha256": "0" * 64}))
     monkeypatch.setattr(run, "HERE", tmp_path)
     with pytest.raises(SystemExit, match="changed after they were locked"):
-        run.load(True)
+        run.load("hidden")
 
 
 def test_unrecorded_claude_version_writes_no_result(tmp_path, monkeypatch, capsys):

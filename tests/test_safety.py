@@ -108,6 +108,7 @@ class Down:
 
 
 def test_api_outage_goes_to_a_person_and_can_be_retried(api, monkeypatch):
+    monkeypatch.delenv("QUOTEDESK_READER")
     real = claude_reader.read
     monkeypatch.setattr(claude_reader, "read", lambda e, v, **kw: real(e, v, client=Down(), **{**kw, "folder": store.db_path().parent}))
     mail = {"sender": "Ben", "subject": "Hi", "body": "3 pallets Manila to Cebu"}
@@ -149,3 +150,15 @@ def test_correction_without_source_words_can_be_scored(api, capsys):
     assert candidates.main(["accept", case["id"], "--by", "Ana"]) == 0
     assert candidates.main(["score", "rules"]) == 0 and "7 of 8 details right" in capsys.readouterr().out
     assert candidates.main(["score", "v2"]) == 2 and "Not run" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("words,blocked", [("ready 11/12", True), ("ready 11-12", True), ("ready 11/12/2026", True), ("ready 13/11", False),
+                                           ("ready 11/11", False), ("ready 2026-11-12", False), ("ready Nov 16", False)])
+def test_a_date_that_could_be_two_days_needs_a_person(words, blocked):
+    """The first prompt read 11/12 as 12 November in two different emails."""
+    mail = {**MAIL, "body": MAIL["body"] + " " + words}
+    s = ship(ready_date="2026-11-12")
+    s["evidence"]["ready_date"] = [words]
+    r = verify(reading(s), mail)["shipments"][0]
+    assert ("ready_date" in r["unsupported"]) is blocked
+    assert assess(r)["price"]["status"] == ("waiting" if blocked else "priced")

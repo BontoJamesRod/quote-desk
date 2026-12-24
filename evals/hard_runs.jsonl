@@ -1,0 +1,6 @@
+{"reader": "rules", "via": "direct", "run_at": "2026-12-25T03:02:08+08:00", "reader_sha256": "e30edf543875094bd37ab9bac6a2c8df611413eb8ffc0072c82e06c6cdb5980b", "overall": 0.1917}
+{"reader": "leftover_check on rules", "run_at": "2026-12-25T03:02:08+08:00", "misread_warned": 1.0}
+{"reader": "v2", "via": "claude_code_agents", "run_at": "2026-12-25T03:03:33+08:00", "reader_sha256": "f9f2c81139072dcb5bbf48734787f74b701edb965c2f163c25a39a6b27c5b3e3", "overall": 1.0}
+{"reader": "leftover_check on v2", "run_at": "2026-12-25T03:03:33+08:00", "misread_warned": null}
+{"reader": "v1", "via": "claude_code_agents", "run_at": "2026-12-25T03:03:46+08:00", "reader_sha256": "1cc904c99de1b384fbed35bf8b2480c18076565d6ba83e06108681cd8e4cfdd0", "overall": 0.9944}
+{"reader": "leftover_check on v1", "run_at": "2026-12-25T03:03:47+08:00", "misread_warned": 1.0}

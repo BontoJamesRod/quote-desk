@@ -10,6 +10,7 @@ def api(tmp_path, monkeypatch):
     monkeypatch.setenv("QUOTEDESK_DB", str(tmp_path / "t.db"))
     monkeypatch.setenv("QUOTEDESK_CANDIDATES", str(tmp_path / "c.jsonl"))
     monkeypatch.delenv("QUOTEDESK_MODE", raising=False)
+    monkeypatch.setenv("QUOTEDESK_READER", "rules")  # so tests do not depend on what Claude once answered
     store.setup()
     c = TestClient(app, base_url="http://localhost")
     c.candidates = tmp_path / "c.jsonl"

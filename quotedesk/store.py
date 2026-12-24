@@ -8,7 +8,7 @@ import pathlib
 import sqlite3
 import statistics
 from . import claude_reader, rules
-from .checks import assess, before_email, clean_fields, empty_shipment, verify
+from .checks import assess, before_email, clean_fields, date_doubt, empty_shipment, verify
 from .leftovers import find
 from .reply import build, price_problem, show
 from .schema import FIELDS, LABELS, full_text, is_empty
@@ -52,7 +52,12 @@ def connect(read_only=False):
 def read_email(email, private=False):
     """Claude's reading if there is one, otherwise the no-AI rules. The reader is always named on screen."""
     try:
-        reading, meta = claude_reader.read(email, "v2", private=private)
+        if os.environ.get("QUOTEDESK_READER") == "rules":
+            raise claude_reader.NotRecorded("The no-AI rules were chosen with QUOTEDESK_READER.")
+        try:
+            reading, meta = claude_reader.read(email, "v2", private=private)
+        except claude_reader.NotRecorded:
+            reading, meta = claude_reader.read_agent(email, "v2")
         return verify(reading, email), {"reader": "claude", **meta}
     except claude_reader.NotRecorded as e:
         return verify(rules.read(email), email), {"reader": "rules", "note": str(e)}
@@ -96,6 +101,14 @@ def attention(reading):
     return n
 
 
+def must_tick(row):
+    """Unused words block approval unless Claude did the reading.
+
+    Measured on the saved readings: with the no-AI rules the warning finds most mistakes. With Claude it fired on 1 of 7 misread
+    emails and 63 of 165 correct ones. A box people tick every time is a box nobody reads, so for Claude it is only shown."""
+    return json.loads(row["reader"])["reader"] != "claude"
+
+
 def summary(row):
     email, cur = json.loads(row["email"]), json.loads(row["current"])
     first = cur["shipments"][0]["fields"] if cur["shipments"] else None
@@ -103,7 +116,7 @@ def summary(row):
     route = f"{first['origin'] or '?'} to {first['destination'] or '?'}" if first else "Not a quote request"
     return {"id": row["id"], "from": email["from"], "subject": email["subject"], "received": email["received"], "status": row["status"],
             "route": route + (f" and {n - 1} more" if n > 1 else ""), "attention": attention(cur), "flagged": cur["has_embedded_instructions"],
-            "unused": len(find(cur, email)) if row["status"] == "open" else 0}
+            "unused": len(find(cur, email)) if row["status"] == "open" and must_tick(row) else 0}
 
 
 def detail(row, con=None):
@@ -114,11 +127,12 @@ def detail(row, con=None):
         ships.append({"price": a["price"], "fields": [
             {"key": k, "label": LABELS[k], "value": s["fields"][k], "shown": show(k, s["fields"]), "quotes": s["evidence"].get(k, []),
              "conflict": s["conflicts"].get(k), "question": a["questions"].get(k), "unsupported": k in s.get("unsupported", []),
+             "doubt": date_doubt(s, email) if k == "ready_date" and k in s.get("unsupported", []) else None,
              "corrected": k in s.get("corrected", [])} for k in FIELDS]})
     text = full_text(email)
     # Browsers count some characters, such as emoji, as two. Positions are sent the way browsers count.
     unused = [{**w, "at": len(text[:w["at"]].encode("utf-16-le")) // 2} for w in find(cur, email)] if row["status"] == "open" else []
-    out = {**summary(row), "text": text, "warnings": unused, "revision": row["revision"],
+    out = {**summary(row), "text": text, "warnings": unused, "must_tick": bool(unused) and must_tick(row), "revision": row["revision"],
            "reader": json.loads(row["reader"]), "is_quote_request": cur["is_quote_request"], "shipments": ships,
            "reply": build(cur, email) if ships else ""}
     if con is not None and row["status"] == "approved":
@@ -240,9 +254,9 @@ def approve(eid, revision, reply_text, who, checked=False, seconds=None):
             raise Problem(bad)
         email = json.loads(row["email"])
         unused = find(cur, email)
-        if unused and not checked:
+        if unused and must_tick(row) and not checked:
             raise Problem("Some words in the email were not used. Read them, then tick the box to say the details are right.")
-        info.update(reader=json.loads(row["reader"])["reader"], warnings_checked=[w["words"] for w in unused],
+        info.update(reader=json.loads(row["reader"])["reader"], warnings_checked=[w["words"] for w in unused] if must_tick(row) else [],
                     reply_edited=text != build(cur, email).strip(),
                     corrected=sorted({k for s in cur["shipments"] for k in s.get("corrected", [])} | ({"removed"} if cur.get("removed_shipment") else set())))
         con.execute("INSERT INTO outbox(email_id,recipient,subject,body,approved_by,approved_at) VALUES(?,?,?,?,?,?)",

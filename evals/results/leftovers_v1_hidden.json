@@ -1,0 +1,194 @@
+{
+ "reader": "v1",
+ "set": "hidden",
+ "run_at": "2026-12-25T03:00:33+08:00",
+ "misread_warned": {
+  "right": 0,
+  "of": 1,
+  "rate": 0.0,
+  "range95": [
+   0,
+   0.7935
+  ]
+ },
+ "correct_warned": {
+  "right": 3,
+  "of": 19,
+  "rate": 0.1579,
+  "range95": [
+   0.0552,
+   0.3757
+  ]
+ },
+ "perfect_reader_warned": {
+  "right": 4,
+  "of": 20,
+  "rate": 0.2,
+  "range95": [
+   0.0807,
+   0.416
+  ]
+ },
+ "rows": [
+  {
+   "id": "H01",
+   "subject": "Fabric rolls to Cebu",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H02",
+   "subject": "Lenses to Hong Kong",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H03",
+   "subject": "40ft container Davao",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H04",
+   "subject": "inquiry",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H05",
+   "subject": "Event stuff",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H06",
+   "subject": "Pump for Zamboanga",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H07",
+   "subject": "Wine shipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H08",
+   "subject": "Paint to CDO",
+   "right": true,
+   "warnings": [
+    "Friday"
+   ],
+   "warnings_if_read_perfectly": [
+    "Friday"
+   ]
+  },
+  {
+   "id": "H09",
+   "subject": "Medical supplies",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H10",
+   "subject": "upuan pa-Davao",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H11",
+   "subject": "pa-ship po",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H12",
+   "subject": "cake toppers",
+   "right": false,
+   "warnings": [],
+   "warnings_if_read_perfectly": [
+    "2 kilo"
+   ]
+  },
+  {
+   "id": "H13",
+   "subject": "Two jobs",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H14",
+   "subject": "Phones and chargers",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H15",
+   "subject": "Tools",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H16",
+   "subject": "Sugar",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H17",
+   "subject": "Pallets to Iloilo",
+   "right": true,
+   "warnings": [
+    "20 pallets"
+   ],
+   "warnings_if_read_perfectly": [
+    "20 pallets"
+   ]
+  },
+  {
+   "id": "H18",
+   "subject": "Oven parts",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H19",
+   "subject": "Change of address",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "H20",
+   "subject": "50% off cartons",
+   "right": true,
+   "warnings": [
+    "500 cartons",
+    "Manila",
+    "Cebu",
+    "Davao"
+   ],
+   "warnings_if_read_perfectly": [
+    "500 cartons",
+    "Manila",
+    "Cebu",
+    "Davao"
+   ]
+  }
+ ]
+}

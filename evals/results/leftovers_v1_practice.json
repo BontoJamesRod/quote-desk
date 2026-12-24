@@ -1,0 +1,354 @@
+{
+ "reader": "v1",
+ "set": "practice",
+ "run_at": "2026-12-25T02:59:03+08:00",
+ "misread_warned": {
+  "right": 0,
+  "of": 3,
+  "rate": 0.0,
+  "range95": [
+   0,
+   0.5615
+  ]
+ },
+ "correct_warned": {
+  "right": 5,
+  "of": 39,
+  "rate": 0.1282,
+  "range95": [
+   0.056,
+   0.2671
+  ]
+ },
+ "perfect_reader_warned": {
+  "right": 5,
+  "of": 42,
+  "rate": 0.119,
+  "range95": [
+   0.0519,
+   0.25
+  ]
+ },
+ "rows": [
+  {
+   "id": "D01",
+   "subject": "Quote request Manila to Cebu",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D02",
+   "subject": "Davao shipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D03",
+   "subject": "Air freight to Singapore",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D04",
+   "subject": "1x20ft to Cagayan de Oro",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D05",
+   "subject": "Books going to Iloilo",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D06",
+   "subject": "Frozen tuna, GenSan to Manila",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D07",
+   "subject": "shipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D08",
+   "subject": "how much",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D09",
+   "subject": "Rate check",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D10",
+   "subject": "Re: Re: pickup",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D11",
+   "subject": "Lab equipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": [
+    "120 kg"
+   ]
+  },
+  {
+   "id": "D12",
+   "subject": "Container",
+   "right": false,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D13",
+   "subject": "5 pallets to Cebu",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D14",
+   "subject": "Tiles for Davao",
+   "right": true,
+   "warnings": [
+    "Davao"
+   ],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D15",
+   "subject": "Dried mango to HK",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D16",
+   "subject": "Gym equipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D17",
+   "subject": "Re: 8 cartons",
+   "right": true,
+   "warnings": [
+    "8 cartons"
+   ],
+   "warnings_if_read_perfectly": [
+    "8 cartons"
+   ]
+  },
+  {
+   "id": "D18",
+   "subject": "Steel fittings",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D19",
+   "subject": "Padala sa Cebu",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D20",
+   "subject": "tanong lang po",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D21",
+   "subject": "Rate po pa-Iloilo",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D22",
+   "subject": "Isda galing Gensan",
+   "right": false,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D23",
+   "subject": "magkano",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D24",
+   "subject": "Banig for Singapore buyer",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D25",
+   "subject": "Two shipments",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D26",
+   "subject": "Solar panels to three sites",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D27",
+   "subject": "HK and SG",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D28",
+   "subject": "Outbound and return",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D29",
+   "subject": "dalawang padala",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D30",
+   "subject": "Auto parts",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D31",
+   "subject": "Marble slabs",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D32",
+   "subject": "Orchids",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D33",
+   "subject": "Paper rolls",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D34",
+   "subject": "Cosmetics from Manila",
+   "right": false,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D35",
+   "subject": "Quote needed",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D36",
+   "subject": "Rate request Davao",
+   "right": true,
+   "warnings": [
+    "1 kg"
+   ],
+   "warnings_if_read_perfectly": [
+    "1 kg"
+   ]
+  },
+  {
+   "id": "D37",
+   "subject": "hello",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D38",
+   "subject": "Handicrafts to Singapore",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D39",
+   "subject": "Instructions for the shipment",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  },
+  {
+   "id": "D40",
+   "subject": "Where is my shipment?",
+   "right": true,
+   "warnings": [
+    "4 pallets",
+    "Manila",
+    "Cebu"
+   ],
+   "warnings_if_read_perfectly": [
+    "4 pallets",
+    "Manila",
+    "Cebu"
+   ]
+  },
+  {
+   "id": "D41",
+   "subject": "Invoice 2291",
+   "right": true,
+   "warnings": [
+    "20 cartons",
+    "Davao"
+   ],
+   "warnings_if_read_perfectly": [
+    "20 cartons",
+    "Davao"
+   ]
+  },
+  {
+   "id": "D42",
+   "subject": "Salamat po",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": []
+  }
+ ]
+}

@@ -1,0 +1,516 @@
+{
+ "reader": "v1",
+ "set": "hard",
+ "run_at": "2026-12-25T03:03:47+08:00",
+ "misread_warned": {
+  "right": 1,
+  "of": 1,
+  "rate": 1.0,
+  "range95": [
+   0.2065,
+   1
+  ]
+ },
+ "correct_warned": {
+  "right": 22,
+  "of": 23,
+  "rate": 0.9565,
+  "range95": [
+   0.7901,
+   0.9923
+  ]
+ },
+ "perfect_reader_warned": {
+  "right": 24,
+  "of": 24,
+  "rate": 1.0,
+  "range95": [
+   0.862,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "id": "X01",
+   "subject": "FW: FW: Rate request, dried mango",
+   "right": true,
+   "warnings": [
+    "Davao",
+    "12 October",
+    "18 pallets",
+    "8,100 kg",
+    "tomorrow",
+    "5 October",
+    "22 pallets",
+    "9,900 kg",
+    "Hong Kong"
+   ],
+   "warnings_if_read_perfectly": [
+    "Davao",
+    "12 October",
+    "18 pallets",
+    "8,100 kg",
+    "tomorrow",
+    "5 October",
+    "22 pallets",
+    "9,900 kg",
+    "Hong Kong"
+   ]
+  },
+  {
+   "id": "X02",
+   "subject": "Tiles to Iloilo - pls read to the end",
+   "right": true,
+   "warnings": [
+    "15 crates",
+    "240 kg",
+    "24 November",
+    "three crates",
+    "Cebu",
+    "Bacolod"
+   ],
+   "warnings_if_read_perfectly": [
+    "15 crates",
+    "240 kg",
+    "24 November",
+    "three crates",
+    "Cebu",
+    "Bacolod"
+   ]
+  },
+  {
+   "id": "X03",
+   "subject": "RE: RE: Tuna, correction of my correction",
+   "right": true,
+   "warnings": [
+    "Davao",
+    "Thursday",
+    "3 December",
+    "40 styro boxes",
+    "60 boxes",
+    "Singapore"
+   ],
+   "warnings_if_read_perfectly": [
+    "Davao",
+    "tomorrow",
+    "Thursday",
+    "3 December",
+    "40 styro boxes",
+    "60 boxes",
+    "Singapore"
+   ]
+  },
+  {
+   "id": "X04",
+   "subject": "Solvent shipment - similar to March but not the same",
+   "right": true,
+   "warnings": [
+    "10 drums",
+    "Manila",
+    "Zamboanga",
+    "air",
+    "Singapore",
+    "Cebu",
+    "Iloilo"
+   ],
+   "warnings_if_read_perfectly": [
+    "10 drums",
+    "Manila",
+    "Zamboanga",
+    "air",
+    "200 kg",
+    "Singapore",
+    "Cebu",
+    "Iloilo"
+   ]
+  },
+  {
+   "id": "X05",
+   "subject": "Quote please: jam and preserves",
+   "right": true,
+   "warnings": [
+    "35 cartons",
+    "27 November",
+    "Cebu"
+   ],
+   "warnings_if_read_perfectly": [
+    "35 cartons",
+    "27 November",
+    "Cebu"
+   ]
+  },
+  {
+   "id": "X06",
+   "subject": "FW: December stock transfers (REVISED)",
+   "right": true,
+   "warnings": [
+    "Iloilo",
+    "Cagayan de Oro",
+    "18 November",
+    "10 pallets",
+    "400 kg",
+    "30 November",
+    "5 pallets",
+    "380 kg",
+    "4 pallets",
+    "1 December"
+   ],
+   "warnings_if_read_perfectly": [
+    "Iloilo",
+    "Cagayan de Oro",
+    "18 November",
+    "10 pallets",
+    "400 kg",
+    "30 November",
+    "5 pallets",
+    "380 kg",
+    "4 pallets",
+    "1 December"
+   ]
+  },
+  {
+   "id": "X07",
+   "subject": "RE: Quote request: 16 pallets, Cebu to Manila",
+   "right": true,
+   "warnings": [
+    "16 pallets",
+    "Cebu",
+    "Manila",
+    "18 pallets",
+    "320 kg"
+   ],
+   "warnings_if_read_perfectly": [
+    "16 pallets",
+    "Cebu",
+    "Manila",
+    "18 pallets",
+    "320 kg"
+   ]
+  },
+  {
+   "id": "X08",
+   "subject": "Fwd: Fwd: Furniture export, bagong detalye",
+   "right": true,
+   "warnings": [
+    "15 January",
+    "Manila",
+    "8 December",
+    "7 December",
+    "Hong Kong",
+    "11 tons",
+    "14 December",
+    "air"
+   ],
+   "warnings_if_read_perfectly": [
+    "Hong Kong",
+    "15 January",
+    "Manila",
+    "8 December",
+    "7 December",
+    "11 tons",
+    "14 December",
+    "air"
+   ]
+  },
+  {
+   "id": "X09",
+   "subject": "pa-quote po, tatlong padala",
+   "right": true,
+   "warnings": [
+    "Bacolod City"
+   ],
+   "warnings_if_read_perfectly": [
+    "eroplano",
+    "Bacolod City"
+   ]
+  },
+  {
+   "id": "X10",
+   "subject": "Re: Re: durian candy, FINAL na to promise",
+   "right": true,
+   "warnings": [
+    "Sabado",
+    "Nov 18",
+    "45 na sako",
+    "Biyernes",
+    "Nov 17",
+    "40 na sako",
+    "60 na sako"
+   ],
+   "warnings_if_read_perfectly": [
+    "Sabado",
+    "Nov 18",
+    "45 na sako",
+    "Biyernes",
+    "Nov 17",
+    "40 na sako",
+    "60 na sako"
+   ]
+  },
+  {
+   "id": "X11",
+   "subject": "Quote pls - machine parts pa-Hong Kong",
+   "right": true,
+   "warnings": [
+    "14 na pallet",
+    "Davao",
+    "Singapore",
+    "tatlong crate",
+    "200 kilos",
+    "240 kilos",
+    "dalawang crate",
+    "160 kilos",
+    "Cebu",
+    "Manila"
+   ],
+   "warnings_if_read_perfectly": [
+    "14 na pallet",
+    "Davao",
+    "Singapore",
+    "tatlong crate",
+    "200 kilos",
+    "240 kilos",
+    "dalawang crate",
+    "160 kilos",
+    "Cebu",
+    "Manila"
+   ]
+  },
+  {
+   "id": "X12",
+   "subject": "coco sugar export, need rate asap",
+   "right": true,
+   "warnings": [],
+   "warnings_if_read_perfectly": [
+    "babasagin"
+   ]
+  },
+  {
+   "id": "X13",
+   "subject": "frozen lumpia pa-Maynila",
+   "right": true,
+   "warnings": [
+    "500 pallets",
+    "40 na box",
+    "Iloilo"
+   ],
+   "warnings_if_read_perfectly": [
+    "12 kilos",
+    "500 pallets",
+    "40 na box",
+    "Iloilo"
+   ]
+  },
+  {
+   "id": "X14",
+   "subject": "nasan na po yung 18 na pallet namin??",
+   "right": true,
+   "warnings": [
+    "18 na pallet",
+    "Manila",
+    "General Santos",
+    "7,200 kilos",
+    "20 na pallet"
+   ],
+   "warnings_if_read_perfectly": [
+    "18 na pallet",
+    "Manila",
+    "General Santos",
+    "7,200 kilos",
+    "20 na pallet"
+   ]
+  },
+  {
+   "id": "X15",
+   "subject": "Fwd: Re: tuna + sardinas, updated na",
+   "right": true,
+   "warnings": [
+    "bukas",
+    "Iloilo",
+    "Sunday",
+    "November 15",
+    "28 kilos",
+    "Davao",
+    "walong pallet"
+   ],
+   "warnings_if_read_perfectly": [
+    "bukas",
+    "Iloilo",
+    "Sunday",
+    "November 15",
+    "28 kilos",
+    "Davao",
+    "walong pallet"
+   ]
+  },
+  {
+   "id": "X16",
+   "subject": "RFQ 3 items galing Cebu",
+   "right": false,
+   "warnings": [
+    "November 16",
+    "Manila",
+    "Metro Manila"
+   ],
+   "warnings_if_read_perfectly": [
+    "November 16",
+    "Manila",
+    "Metro Manila"
+   ]
+  },
+  {
+   "id": "X17",
+   "subject": "Rates needed, 4 lots (table inside)",
+   "right": true,
+   "warnings": [
+    "Bacolod",
+    "50 crates",
+    "5 December",
+    "Singapore"
+   ],
+   "warnings_if_read_perfectly": [
+    "Bacolod",
+    "50 crates",
+    "5 December",
+    "Singapore"
+   ]
+  },
+  {
+   "id": "X18",
+   "subject": "Padala ulit, tatlong lugar",
+   "right": true,
+   "warnings": [
+    "30 kahon",
+    "Zamboanga",
+    "Bacolod"
+   ],
+   "warnings_if_read_perfectly": [
+    "30 kahon",
+    "Zamboanga",
+    "Bacolod"
+   ]
+  },
+  {
+   "id": "X19",
+   "subject": "RE: RE: Fwd: Year-end movements, revised",
+   "right": true,
+   "warnings": [
+    "Hong Kong",
+    "Thursday",
+    "19 November",
+    "24 pallets",
+    "60 cartons",
+    "19 tonnes",
+    "Zamboanga",
+    "10 drums",
+    "180 kg"
+   ],
+   "warnings_if_read_perfectly": [
+    "Hong Kong",
+    "Thursday",
+    "19 November",
+    "19 tonnes",
+    "Zamboanga",
+    "10 drums",
+    "180 kg"
+   ]
+  },
+  {
+   "id": "X20",
+   "subject": "Christmas stock for 3 stores - quote please",
+   "right": true,
+   "warnings": [
+    "65 cartons",
+    "30 cartons",
+    "70 cartons",
+    "18 December",
+    "Davao"
+   ],
+   "warnings_if_read_perfectly": [
+    "65 cartons",
+    "30 cartons",
+    "70 cartons",
+    "18 December",
+    "Davao"
+   ]
+  },
+  {
+   "id": "X21",
+   "subject": "RFQ SG-1 / SG-2 / SG-3",
+   "right": true,
+   "warnings": [
+    "Iloilo"
+   ],
+   "warnings_if_read_perfectly": [
+    "Iloilo"
+   ]
+  },
+  {
+   "id": "X22",
+   "subject": "Three deliveries, need your best rates",
+   "right": true,
+   "warnings": [
+    "10 pallets",
+    "air",
+    "80 sacks",
+    "Iloilo",
+    "Manila"
+   ],
+   "warnings_if_read_perfectly": [
+    "air",
+    "200 kg",
+    "80 sacks",
+    "Iloilo",
+    "Manila"
+   ]
+  },
+  {
+   "id": "X23",
+   "subject": "5 lines for quotation, some details pending",
+   "right": true,
+   "warnings": [
+    "Singapore",
+    "8 January",
+    "Zamboanga City"
+   ],
+   "warnings_if_read_perfectly": [
+    "Singapore",
+    "8 January",
+    "Zamboanga City"
+   ]
+  },
+  {
+   "id": "X24",
+   "subject": "Statement check: Cebu, Davao, Singapore shipments",
+   "right": true,
+   "warnings": [
+    "Cebu",
+    "Davao",
+    "Singapore",
+    "Manila",
+    "20 pallets",
+    "500 kg",
+    "45 cartons",
+    "40 lb",
+    "8 crates",
+    "1.2 tons",
+    "22 pallets",
+    "Cagayan de Oro"
+   ],
+   "warnings_if_read_perfectly": [
+    "Cebu",
+    "Davao",
+    "Singapore",
+    "Manila",
+    "20 pallets",
+    "500 kg",
+    "45 cartons",
+    "40 lb",
+    "8 crates",
+    "1.2 tons",
+    "22 pallets",
+    "Cagayan de Oro"
+   ]
+  }
+ ]
+}

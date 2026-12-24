@@ -139,13 +139,15 @@ def results():
     out = {}
     for reader in ("rules", *claude_reader.VERSIONS):
         out[reader] = {}
-        for s in ("practice", "hidden"):
+        for s in ("practice", "hidden", "hard"):
             p = ROOT / "evals" / "results" / f"{reader}_{s}.json"
             out[reader][s] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
     warn = {}
-    for s in ("practice", "hidden"):
-        p = ROOT / "evals" / "results" / f"leftovers_{s}.json"
-        warn[s] = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k != "rows"} if p.exists() else None
+    for reader in out:
+        warn[reader] = {}
+        for s in ("practice", "hidden", "hard"):
+            p = ROOT / "evals" / "results" / f"leftovers_{reader}_{s}.json"
+            warn[reader][s] = {k: v for k, v in json.loads(p.read_text(encoding="utf-8")).items() if k != "rows"} if p.exists() else None
     return {"results": out, "unused_warning": warn, "model": claude_reader.MODEL, "effort": claude_reader.EFFORT}
 
 
